@@ -1,0 +1,39 @@
+# Python
+.venv_*/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Test
+.pytest_cache/
+
+# Machine Learning
+datasets/
+outputs/
+
+# Third-party C LDPC tools (clone + make)
+third_party/LDPC-codes/
+
+# API tokens
+tokens.json
+
+# VS Code
+.vscode/*
+!.vscode/settings.json
+
+# Logs / local
+*.log
+.DS_Store
+
+# Model weights (use Git LFS if needed)
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.bin
+*.safetensors
