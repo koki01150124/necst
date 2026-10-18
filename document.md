@@ -4,7 +4,7 @@ Choi et al., ICML 2019 "Neural Joint Source-Channel Coding"（NECST）の PyTorc
 
 ## 概要
 
-NECSTは，有限ビット長のジョイント・ソース・チャネル符号化を，離散潜在変数付きオートエンコーダとして学習する手法である．学習時に Binary Symmetric Channel (BSC) のビット反転ノイズを潜在符号へ注入し，圧縮と誤り訂正を同時に最適化する．離散潜在変数の勾配推定には VIMCO（K=5）を用いる．
+NECSTは，有限ビット長のジョイント・ソース・チャネル符号化を，離散潜在変数付きオートエンコーダとして学習する手法である．学習時に Binary Symmetric Channel (BSC) のビット反転ノイズを潜在符号へ注入し，圧縮と誤り訂正を同時に最適化する．離散潜在変数の勾配推定には VIMCO（K=5）を用いる．本リポジトリの主実験（ex001）は論文 Figure 2（WebP + 理想チャネル符号とのビット効率比較）の再現である．
 
 ## ディレクトリ構成
 
@@ -14,17 +14,41 @@ NECSTは，有限ビット長のジョイント・ソース・チャネル符号
 ├── .orders/                      # 作業指示
 ├── .reports/                     # 実行レポート
 ├── programs/
-│   ├── ex001_binary_mnist_necst/ # Binary MNIST + NECST（Figure 3 左）
+│   ├── ex001_rgb_webp_necst/     # Figure 2: CIFAR/SVHN/CelebA + WebP比較
 │   │   ├── data.py
 │   │   ├── model.py
 │   │   ├── train.py
+│   │   ├── webp_baseline.py
+│   │   ├── visualize_results.py
+│   │   ├── diagnose_reconstruction.py
+│   │   ├── diagnose_objective.py
+│   │   ├── diagnose_val_spike.py
+│   │   ├── run_experiment_b.py
+│   │   ├── run_experiment_c.py
+│   │   ├── run_experiment_bc.py
+│   │   └── correspondence.md
+│   ├── ex002_omniglot_decode_timing/ # デコード時間比較（Figure 3 右）
+│   │   ├── model.py
+│   │   ├── ldpc_setup.py
+│   │   ├── benchmark.py
 │   │   └── visualize_results.py
-│   └── ex002_omniglot_decode_timing/ # デコード時間比較（Figure 3 右）
+│   ├── ex003_binary_mnist_figure3/   # Figure 3 左: Binary MNIST
+│   │   ├── data.py
+│   │   ├── model.py
+│   │   ├── ldpc.py
+│   │   ├── diagnose_ldpc.py
+│   │   ├── train.py
+│   │   ├── visualize_results.py
+│   │   └── correspondence.md
+│   └── ex004_omniglot_decode_time/   # Figure 3 右: 200 bit の復号時間
+│       ├── ldpc_time.c
+│       ├── ldpc_bench.py
 │       ├── model.py
-│       ├── ldpc_setup.py
 │       ├── benchmark.py
 │       └── visualize_results.py
-├── third_party/LDPC-codes/       # Radford Neal LDPC C 実装（git clone + make）
+├── third_party/
+│   ├── LDPC-codes/               # Radford Neal LDPC C 実装
+│   └── necst_official/           # 公式 TF 実装（参照用クローン）
 ├── datasets/
 ├── outputs/
 ├── tests/
@@ -47,101 +71,135 @@ GPU（CUDA）が利用可能であることを確認する．
 .venv_pytorch/bin/python -c "import torch; print(torch.cuda.is_available(), torch.__version__)"
 ```
 
-### LDPC C 実装（ex002 用）
-
-```bash
-git clone --depth 1 https://github.com/radfordneal/LDPC-codes.git third_party/LDPC-codes
-make -C third_party/LDPC-codes -j
-```
+注意: プロジェクトルートに `tokens.json` が無い場合，`.ai/ai-agent/` の実行には Gemini API キーが必要である．本実験の学習自体には不要である．
 
 ## プログラムの依存関係
 
-### ex001（学習）
+### ex001（Figure 2）
 
 ```text
 train.py
   ├── data.load_dataloader / load_test_dataloader
   ├── model.NECST / load_model
-  └── .ai/ai-dev-kit/src/machine_learning_utils.py
-        ├── set_seed
-        └── ResultLogger
+  └── machine_learning_utils (set_seed, ResultLogger)
+
+webp_baseline.py
+  ├── 学習済み NECST の歪み d を計測
+  ├── WebP で同歪みに必要なペイロードビット f(d) を探索
+  └── 理想チャネル符号ビット = f(d) / C, C=1-H_b(ε)
+
+visualize_results.py
+  └── outputs 集計 → Figure 2 形式の折れ線
+
+visualize_result.ipynb
+  └── 完了ランのテスト歪みを seed 間 mean±std で描画し outputs に保存
 ```
 
 ### ex002（デコード時間）
 
 ```text
 benchmark.py
-  ├── model.load_omniglot_decoder  →  ex001.NECSTDecoder
-  └── ldpc_setup.run_ldpc_decode   →  third_party/LDPC-codes/decode
+  ├── model.load_omniglot_decoder
+  └── ldpc_setup.run_ldpc_decode → third_party/LDPC-codes/decode
+```
+
+### ex004（200 bit の復号時間）
+
+```text
+benchmark.py
+  ├── model.load_model → ex003 model.BinaryDecoder（読み取りのみ）
+  └── ldpc_bench
+        ├── ex003 ldpc.py（読み取りのみ）で符号の生成と符号化
+        └── ldpc_time.c + Neal の dec.c など → 復号器の呼び出しだけを計測
+
+visualize_results.py
+  └── timing.json の集計 → CSV と PNG
 ```
 
 ## 実験の実行
 
-### ex001: Binary MNIST 再構成誤差（Figure 3 左）
+### ex001: Figure 2（WebP + 理想チャネル符号）
+
+| データセット | m | epochs | lr | アーキテクチャ |
+| :--- | :---: | :---: | :---: | :--- |
+| CIFAR-10 | 500 | 500 | 1e-3 | Conv+MaxPool（A.5） |
+| SVHN | 500 | 500 | 1e-3 | strided Conv（A.4） |
+| CelebA | 1000 | 500 | 1e-4 | 5×Conv ELU（A.6） |
 
 ```bash
-.venv_pytorch/bin/python programs/ex001_binary_mnist_necst/train.py
-.venv_pytorch/bin/python programs/ex001_binary_mnist_necst/visualize_results.py
+# CIFAR-10 のみ（推奨: まずここから）
+.venv_pytorch/bin/python programs/ex001_rgb_webp_necst/train.py --datasets cifar10 --sequential
+
+# 全データセット
+.venv_pytorch/bin/python programs/ex001_rgb_webp_necst/train.py --sequential
+
+# WebP比較と可視化
+.venv_pytorch/bin/python programs/ex001_rgb_webp_necst/webp_baseline.py
+.venv_pytorch/bin/python programs/ex001_rgb_webp_necst/visualize_results.py
 ```
 
-| 項目 | 値 |
-| :--- | :--- |
-| データ | Binary MNIST（784次元） |
-| 符号長 m | 100 |
-| チャネル | BSC，$\varepsilon \in \{0.0,\ldots,0.5\}$ |
-| VIMCO K | 5 |
-| epoch / batch / lr | 200 / 100 / 0.001 |
-| seed | 0, 1, 2 |
+結果: `outputs/ex001_rgb_webp_necst/{cifar10,svhn,celeba}/noise{ε}_bits{m}_lr{lr}_bs100/{seed}/`
 
-結果: `outputs/ex001_binary_mnist_necst/{手法}/{hp}/{seed}/`
+論文・公式実装との対応は `programs/ex001_rgb_webp_necst/correspondence.md` を参照する．
 
-### ex002: デコード時間比較（Figure 3 右）
+正規化だけを凍結した比較は `run_experiment_b.py`，エンコーダカーネルだけの L2 比較は `run_experiment_c.py`，その両方を同時に変える比較は `run_experiment_bc.py` である．結果は `outputs/ex001_rgb_webp_necst/compare_eps0_seed0/` の `bn_frozen/`，`l2_kernel_half/`，`bn_frozen_l2_kernel_half/` にあり，15 本の Baseline チェックポイントとは別ディレクトリである．検証曲線の変動の診断は `diagnose_val_spike.py` で，結果は `outputs/ex001_rgb_webp_necst/diagnostics/val_spike/` に保存する．既存のチェックポイントは読み取るだけで更新しない．
+
+### ex002: Omniglot デコード時間（Figure 3 右）
 
 ```bash
+git clone --depth 1 https://github.com/radfordneal/LDPC-codes.git third_party/LDPC-codes
+make -C third_party/LDPC-codes -j
 .venv_pytorch/bin/python programs/ex002_omniglot_decode_timing/benchmark.py
 .venv_pytorch/bin/python programs/ex002_omniglot_decode_timing/visualize_results.py
 ```
 
-| 項目 | 値 |
-| :--- | :--- |
-| 設定 | Omniglot 200-bit アーキテクチャ |
-| NECST | MLP デコーダ $200\to500\to500\to784$ |
-| LDPC | rate-1/2，N=200，BP 50 反復（C） |
-| ノイズ $\varepsilon$ | 0.0〜0.5 |
-| batch | 1，100（主図は 100） |
-| 計測 | 10 run 平均（ウォームアップ 20） |
-| 図形式 | 横軸ノイズ・縦軸 Time (s) 対数・系列 LDPC/CPU/GPU |
+### ex003: Binary MNIST（Figure 3 左）
 
-結果: `outputs/ex002_omniglot_decode_timing/{手法}/bits200_bp50_bs{B}_noise{ε}_runs10/0/`
-主図: `outputs/ex002_omniglot_decode_timing/figure3_right_decode_time.png`
-
-## 可視化
+Static Binarized MNIST 上で，符号長 100 の NECST と，潜在 50 bit をレート 1/2 LDPC で 100 bit にする離散 VAE を比較する．CIFAR-10 の畳み込み実装とは独立である．仕様の対応は `programs/ex003_binary_mnist_figure3/correspondence.md` にまとめた．
 
 ```bash
-.venv_pytorch/bin/python programs/ex001_binary_mnist_necst/visualize_results.py
-.venv_pytorch/bin/python programs/ex002_omniglot_decode_timing/visualize_results.py
-# または
-.venv_pytorch/bin/jupyter nbconvert --to notebook --execute visualize_result.ipynb --inplace
+.venv_pytorch/bin/python -m pytest tests/test_binary_mnist_figure3.py tests/test_ldpc_channel.py -v
+# Phase 1: ε=0.1，seed=0，2 epoch．全条件は走らない
+.venv_pytorch/bin/python programs/ex003_binary_mnist_figure3/train.py
+# ε=0.1，seed 0，1，2，NECST と VAE+LDPC，200 epoch．進捗は標準出力に出る
+.venv_pytorch/bin/python -u programs/ex003_binary_mnist_figure3/train.py --eps01
+# 残り ε=0.0，0.2，0.3，0.4，0.5．完了済みの ε=0.1 は再学習しない
+.venv_pytorch/bin/python -u programs/ex003_binary_mnist_figure3/train.py --rest
+# 承認後の全条件（ε 6 点 × seed 3 × 2 手法，200 epoch）
+.venv_pytorch/bin/python programs/ex003_binary_mnist_figure3/train.py --full
+.venv_pytorch/bin/python programs/ex003_binary_mnist_figure3/visualize_results.py
 ```
+
+Phase 1 の結果は `outputs/ex003_binary_mnist_figure3/phase1/` に置く．全条件は `outputs/ex003_binary_mnist_figure3/{NECST,VAE_LDPC}/eps{ε}/{seed}/` に置く．ε = 0.1 の 200 epoch 集計は `outputs/ex003_binary_mnist_figure3/eps01/` に置く．ε = 0.0 から 0.5 の 6 条件をまとめた Figure 3（左），学習曲線，再構成，LDPC の集計表は `outputs/ex003_binary_mnist_figure3/figure3/` に置く．学習中の状態は `outputs/ex003_binary_mnist_figure3/train_status.txt`，失敗したモデルは `errors.jsonl` に記録する．ニューラルネットワークを通さない LDPC の検査は `programs/ex003_binary_mnist_figure3/diagnose_ldpc.py` で行い，結果は `outputs/ex003_binary_mnist_figure3/ldpc_verify/` に置く．
+
+### ex004: Omniglot 条件の復号時間（Figure 3 右）
+
+符号長 200 bit で，NECST デコーダ（200→500→500→784，バイアスなし，Leaky ReLU 0.2）の forward と，Neal の LDPC 確率伝播（n = 200，k = 100，最大 50 回）の復号時間を比べる．NECST の重みは未学習であり，結果は未学習モデルによるアーキテクチャの速度測定である．計測区間は復号の呼び出しだけで，初期化，ファイル入出力，プロセス起動，ホストとデバイスの転送（`NECST_GPU_TRANSFER` を除く）は含まない．
+
+```bash
+.venv_pytorch/bin/python -m pytest tests/test_omniglot_decode_time.py -v
+# Phase 1: ex003 の 100 bit 符号と学習済みデコーダで計測方法を確かめる（正式結果ではない）
+.venv_pytorch/bin/python -u programs/ex004_omniglot_decode_time/benchmark.py --phase 1
+# Phase 2: 200 bit，ε 6 点，batch 1 と 100，10 runs
+.venv_pytorch/bin/python -u programs/ex004_omniglot_decode_time/benchmark.py --phase 2
+# 参考: 決定論的設定（CUBLAS_WORKSPACE_CONFIG あり）の GPU だけを *_DET として計測
+.venv_pytorch/bin/python -u programs/ex004_omniglot_decode_time/benchmark.py --phase 2 --deterministic
+.venv_pytorch/bin/python programs/ex004_omniglot_decode_time/visualize_results.py
+```
+
+計測は完了済みの条件を飛ばす．進捗は標準出力と `outputs/ex004_omniglot_decode_time/bench_status.txt`，`progress.log` に出る．各条件の結果は `outputs/ex004_omniglot_decode_time/{手法}/bs{batch}_eps{ε}/0/timing.json` に置く．集計は同じディレクトリの `runs.csv`，`summary.csv`，`speed_ratios.csv`，`ldpc_iterations.csv`，`condition_mapping.csv`，`environment.json` で，図は `figure3_right_batch100.png`，`figure3_right_batch1.png`，`figure3_right_vs_paper.png`，`batch_comparison.png`，`all_methods_batch{1,100}.png` である．Phase 1 は `phase1/` に置く．200 bit の LDPC 符号は `datasets/ex004_omniglot_decode_time/ldpc/` に生成する．
 
 ## テスト
 
 ```bash
-.venv_pytorch/bin/python -m pytest tests/test_necst.py tests/test_decode_timing.py -v
+.venv_pytorch/bin/python -m pytest tests/test_necst_rgb.py tests/test_frozen_bn.py tests/test_l2_kernel.py tests/test_bn_frozen_l2.py tests/test_decode_timing.py tests/test_binary_mnist_figure3.py tests/test_ldpc_channel.py tests/test_omniglot_decode_time.py -v
 ```
 
-## レポート
+## AIエージェントの推奨実行
 
-- `.reports/report_001.md`: Figure 3（左）Binary MNIST BER
-- `.reports/report_002.md`: Figure 3（右）デコード時間
-- `document.md`: 本ファイル
+実験レポート作成後，次の実験計画を検討する場合の例:
 
-## APIトークン
-
-`tokens.json` はプロジェクトルートに配置する（`.gitignore` 済み）．学習・デコード時間計測自体には不要だが，`.ai/ai-agent/` の実行には `gemini` キーが必要である．現状 `tokens.json` は未配置のため，エージェント実行前に用意すること．
-
-## 参考文献
-
-- Choi, K., Tatwawadi, K., Grover, A., Weissman, T., & Ermon, S. (2019). Neural Joint Source-Channel Coding. ICML.
-- 公式実装: https://github.com/ermongroup/necst
-- LDPC-codes: https://github.com/radfordneal/LDPC-codes
+```bash
+.ai/ai-agent/.venv_agent/bin/python .ai/ai-agent/cli.py --agent machine_learning --progress
+.ai/ai-agent/.venv_agent/bin/python .ai/ai-agent/cli.py --agent documentation --progress
+```

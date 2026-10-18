@@ -18,6 +18,7 @@ outputs/
 
 # Third-party C LDPC tools (clone + make)
 third_party/LDPC-codes/
+third_party/necst_official/
 
 # API tokens
 tokens.json
