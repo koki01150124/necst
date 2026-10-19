@@ -46,7 +46,15 @@ NECSTは，有限ビット長のジョイント・ソース・チャネル符号
 │   │   ├── model.py
 │   │   ├── benchmark.py
 │   │   └── visualize_results.py
-│   └── ex005_binary_omniglot_figure3/ # Figure 3 左: Binary Omniglot
+│   ├── ex005_binary_omniglot_figure3/ # Figure 3 左: Binary Omniglot
+│   │   ├── data.py
+│   │   ├── verify_dataset.py
+│   │   ├── model.py
+│   │   ├── ldpc.py
+│   │   ├── train.py
+│   │   ├── visualize_results.py
+│   │   └── correspondence.md
+│   └── ex006_random_bits_figure3/    # Figure 3 左: Random bits
 │       ├── data.py
 │       ├── verify_dataset.py
 │       ├── model.py
@@ -140,6 +148,25 @@ visualize_results.py
   └── 各 run の test_metrics.json，log.json，timing.json の集計 → CSV と PNG
 ```
 
+### ex006（Random bits の Figure 3 左）
+
+```text
+train.py
+  ├── data.load_dataloader / load_test_dataloader（公式 gen_random_bits.py と同じ seed 1234 の 100 bit 列）
+  ├── model.load_model → RandomBitsJSCC（ex003 model.BinaryJSCC を継承し，入力次元だけ 100）
+  ├── ldpc.prepare_code / ldpc_roundtrip → ex003 ldpc.py（読み取りのみ）と新規の 50 bit 符号
+  └── machine_learning_utils (set_seed, ResultLogger)
+
+verify_dataset.py
+  └── 公式 gen_random_bits.py を実行し，data.py の再生成と照合 → outputs/.../dataset/dataset_check.json
+
+ldpc.py（単体実行）
+  └── 符号 seed の走査，H・G の検証 → datasets/ex006_random_bits_figure3/ldpc/{seed_scan,code_check,code_fingerprint}.json
+
+visualize_results.py
+  └── 各 run の test_metrics.json，eval_sampling.json，log.json，timing.json，best_model.pth の集計 → CSV と PNG
+```
+
 ## 実験の実行
 
 ### ex001: Figure 2（WebP + 理想チャネル符号）
@@ -218,7 +245,7 @@ Phase 1 の結果は `outputs/ex003_binary_mnist_figure3/phase1/` に置く．�
 Burda らの IWAE 版 `chardata.mat` を公式変換スクリプトと同じ分割（train 23,845 枚，valid は train の先頭 500 枚，test 8,070 枚）で読み，0.5 を境に丸めて二値化する．符号長 200 の NECST と，潜在 100 bit をレート 1/2 LDPC（ex004 の `n200_m100_s1`）で 200 bit にする離散 VAE を比べる．500 epoch，batch 100，Adam（学習率 0.001），VIMCO（K = 5），エンコーダ L2 0.001 である．仕様の対応は `programs/ex005_binary_omniglot_figure3/correspondence.md` にまとめた．データの読み込みには `h5py` を使う（`requirements_pytorch.txt` に記載）．
 
 ```bash
-.venv_pytorch/bin/python -m pytest tests/test_binary_omniglot_figure3.py -v
+.venv_pytorch/bin/python -m pytest tests/test_binary_omniglot_figure3.py tests/test_random_bits_figure3.py -v
 # データの取得と検証（chardata.mat の SHA-256，公式 h5 との一致，重複，向き）
 .venv_pytorch/bin/python programs/ex005_binary_omniglot_figure3/verify_dataset.py
 # Phase 1: ε=0.1，seed=0，3 epoch のスモークテストと中断再開の確認（phase1_smoke/ に保存し，本学習には使わない）
@@ -233,6 +260,28 @@ Burda らの IWAE 版 `chardata.mat` を公式変換スクリプトと同じ分�
 ```
 
 各モデルは `outputs/ex005_binary_omniglot_figure3/{NECST,VAE_LDPC}/eps{ε}/{seed}/` に置く．学習中の状態は `outputs/ex005_binary_omniglot_figure3/train_status.txt`，時刻付きの進捗は `train_progress.log`，失敗したモデルは `errors.jsonl` に記録する．データ検証の結果は `dataset/`，Phase 2 の集計と残り時間の見積もりは `phase2/`，Figure 3（左）の再現図，学習曲線，再構成，LDPC の図と CSV は `figure3/` に置く．仕様の対応表の CSV は `condition_mapping.csv`，再評価の照合は `reeval_check.json` である．データは `datasets/ex005_binary_omniglot_figure3/` に置く．
+
+### ex006: Random bits（Figure 3 左）
+
+公式 `gen_random_bits.py` と同じく `np.random.seed(1234)` で 100 bit 列を Train 5,000，Validation 1,000，Test 1,000 だけ生成する．データ生成 seed（1234）は学習 seed（0，1，2）と独立で，全モデルが同じデータを使う．符号長 50 の NECST と，潜在 25 bit をレート 1/2 LDPC（新規の 25 × 50 符号，列重み 3，4-cycle 0）で 50 bit にする離散 VAE を比べる．200 epoch，batch 100，Adam（学習率 0.001），VIMCO（K = 5），エンコーダ L2 0.001 である．仕様の対応は `programs/ex006_random_bits_figure3/correspondence.md` にまとめた．
+
+```bash
+# データの生成と検証（公式スクリプトとの一致，ビット 1 の割合，重複，SHA-256，学習 seed 非依存）
+.venv_pytorch/bin/python programs/ex006_random_bits_figure3/verify_dataset.py
+# 50 bit LDPC 符号の生成と検証（seed 走査，階数，H G^T = 0，ε = 0 の完全復元）
+.venv_pytorch/bin/python programs/ex006_random_bits_figure3/ldpc.py
+# Phase 1: ε=0.1，seed=0，3 epoch のスモークテストと中断再開の確認（phase1_smoke/ に保存）
+.venv_pytorch/bin/python -u programs/ex006_random_bits_figure3/train.py --smoke
+# Phase 2: ε=0.1，seed=0 の NECST と VAE+LDPC を 200 epoch
+.venv_pytorch/bin/python -u programs/ex006_random_bits_figure3/train.py --phase2
+# Phase 3: 全 36 モデル（完了済みは飛ばす）．--workers で並列数を指定する
+.venv_pytorch/bin/python -u programs/ex006_random_bits_figure3/train.py --full --workers 4
+# Phase 4: 全モデルの best_model.pth を読み直してテスト値の再現を確かめる
+.venv_pytorch/bin/python -u programs/ex006_random_bits_figure3/train.py --reeval
+.venv_pytorch/bin/python programs/ex006_random_bits_figure3/visualize_results.py
+```
+
+各モデルは `outputs/ex006_random_bits_figure3/{NECST,VAE_LDPC}/eps{ε}/{seed}/` に置く．run ごとに `config.json`，`log.json`（epoch 0 からの学習・検証指標），`progress.jsonl`，`best_model.pth`，`last_checkpoint.pth`（Adam と乱数状態を含む），`test_metrics.json`，`eval_sampling.json`（評価 seed 1000〜1004 の再測定），`preview.npz`，`timing.json` を保存する．学習中の最新状態は `outputs/ex006_random_bits_figure3/train_status.txt`，時刻付きの各 epoch の 1 行は `train_progress.log`，失敗は `errors.jsonl` に記録する．データ検証は `dataset/`，Phase 2 の集計と時間の見積もりは `phase2/`，Figure 3（左）の再現図，学習曲線，ビット列の比較，LDPC の図と CSV は `figure3/` に置く．データと LDPC 符号は `datasets/ex006_random_bits_figure3/` に置く．
 
 ## テスト
 
