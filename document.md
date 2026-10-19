@@ -40,12 +40,20 @@ NECSTは，有限ビット長のジョイント・ソース・チャネル符号
 │   │   ├── train.py
 │   │   ├── visualize_results.py
 │   │   └── correspondence.md
-│   └── ex004_omniglot_decode_time/   # Figure 3 右: 200 bit の復号時間
-│       ├── ldpc_time.c
-│       ├── ldpc_bench.py
+│   ├── ex004_omniglot_decode_time/   # Figure 3 右: 200 bit の復号時間
+│   │   ├── ldpc_time.c
+│   │   ├── ldpc_bench.py
+│   │   ├── model.py
+│   │   ├── benchmark.py
+│   │   └── visualize_results.py
+│   └── ex005_binary_omniglot_figure3/ # Figure 3 左: Binary Omniglot
+│       ├── data.py
+│       ├── verify_dataset.py
 │       ├── model.py
-│       ├── benchmark.py
-│       └── visualize_results.py
+│       ├── ldpc.py
+│       ├── train.py
+│       ├── visualize_results.py
+│       └── correspondence.md
 ├── third_party/
 │   ├── LDPC-codes/               # Radford Neal LDPC C 実装
 │   └── necst_official/           # 公式 TF 実装（参照用クローン）
@@ -114,6 +122,22 @@ benchmark.py
 
 visualize_results.py
   └── timing.json の集計 → CSV と PNG
+```
+
+### ex005（Binary Omniglot の Figure 3 左）
+
+```text
+train.py
+  ├── data.load_dataloader / load_test_dataloader（chardata.mat → 公式分割 → round 二値化）
+  ├── model.load_model → ex003 model.BinaryJSCC（読み取りのみ）
+  ├── ldpc → ex003 ldpc.py（読み取りのみ）と ex004 の 200 bit 符号（SHA-256 照合のみ）
+  └── machine_learning_utils (set_seed)
+
+verify_dataset.py
+  └── data.py と公式変換スクリプトの h5 を照合 → dataset_verification.json
+
+visualize_results.py
+  └── 各 run の test_metrics.json，log.json，timing.json の集計 → CSV と PNG
 ```
 
 ## 実験の実行
@@ -189,10 +213,31 @@ Phase 1 の結果は `outputs/ex003_binary_mnist_figure3/phase1/` に置く．�
 
 計測は完了済みの条件を飛ばす．進捗は標準出力と `outputs/ex004_omniglot_decode_time/bench_status.txt`，`progress.log` に出る．各条件の結果は `outputs/ex004_omniglot_decode_time/{手法}/bs{batch}_eps{ε}/0/timing.json` に置く．集計は同じディレクトリの `runs.csv`，`summary.csv`，`speed_ratios.csv`，`ldpc_iterations.csv`，`condition_mapping.csv`，`environment.json` で，図は `figure3_right_batch100.png`，`figure3_right_batch1.png`，`figure3_right_vs_paper.png`，`batch_comparison.png`，`all_methods_batch{1,100}.png` である．Phase 1 は `phase1/` に置く．200 bit の LDPC 符号は `datasets/ex004_omniglot_decode_time/ldpc/` に生成する．
 
+### ex005: Binary Omniglot（Figure 3 左）
+
+Burda らの IWAE 版 `chardata.mat` を公式変換スクリプトと同じ分割（train 23,845 枚，valid は train の先頭 500 枚，test 8,070 枚）で読み，0.5 を境に丸めて二値化する．符号長 200 の NECST と，潜在 100 bit をレート 1/2 LDPC（ex004 の `n200_m100_s1`）で 200 bit にする離散 VAE を比べる．500 epoch，batch 100，Adam（学習率 0.001），VIMCO（K = 5），エンコーダ L2 0.001 である．仕様の対応は `programs/ex005_binary_omniglot_figure3/correspondence.md` にまとめた．データの読み込みには `h5py` を使う（`requirements_pytorch.txt` に記載）．
+
+```bash
+.venv_pytorch/bin/python -m pytest tests/test_binary_omniglot_figure3.py -v
+# データの取得と検証（chardata.mat の SHA-256，公式 h5 との一致，重複，向き）
+.venv_pytorch/bin/python programs/ex005_binary_omniglot_figure3/verify_dataset.py
+# Phase 1: ε=0.1，seed=0，3 epoch のスモークテストと中断再開の確認（phase1_smoke/ に保存し，本学習には使わない）
+.venv_pytorch/bin/python -u programs/ex005_binary_omniglot_figure3/train.py --smoke
+# Phase 2: ε=0.1，seed=0 の NECST と VAE+LDPC を 500 epoch
+.venv_pytorch/bin/python -u programs/ex005_binary_omniglot_figure3/train.py --phase2
+# Phase 3: 全 36 モデル（完了済みは飛ばし，中断したモデルは last_checkpoint.pth から再開）
+.venv_pytorch/bin/python -u programs/ex005_binary_omniglot_figure3/train.py --full
+# Phase 4: 全モデルの best_model.pth を読み直してテスト値の再現を確かめる
+.venv_pytorch/bin/python -u programs/ex005_binary_omniglot_figure3/train.py --reeval
+.venv_pytorch/bin/python programs/ex005_binary_omniglot_figure3/visualize_results.py
+```
+
+各モデルは `outputs/ex005_binary_omniglot_figure3/{NECST,VAE_LDPC}/eps{ε}/{seed}/` に置く．学習中の状態は `outputs/ex005_binary_omniglot_figure3/train_status.txt`，時刻付きの進捗は `train_progress.log`，失敗したモデルは `errors.jsonl` に記録する．データ検証の結果は `dataset/`，Phase 2 の集計と残り時間の見積もりは `phase2/`，Figure 3（左）の再現図，学習曲線，再構成，LDPC の図と CSV は `figure3/` に置く．仕様の対応表の CSV は `condition_mapping.csv`，再評価の照合は `reeval_check.json` である．データは `datasets/ex005_binary_omniglot_figure3/` に置く．
+
 ## テスト
 
 ```bash
-.venv_pytorch/bin/python -m pytest tests/test_necst_rgb.py tests/test_frozen_bn.py tests/test_l2_kernel.py tests/test_bn_frozen_l2.py tests/test_decode_timing.py tests/test_binary_mnist_figure3.py tests/test_ldpc_channel.py tests/test_omniglot_decode_time.py -v
+.venv_pytorch/bin/python -m pytest tests/test_necst_rgb.py tests/test_frozen_bn.py tests/test_l2_kernel.py tests/test_bn_frozen_l2.py tests/test_decode_timing.py tests/test_binary_mnist_figure3.py tests/test_ldpc_channel.py tests/test_omniglot_decode_time.py tests/test_binary_omniglot_figure3.py -v
 ```
 
 ## AIエージェントの推奨実行
