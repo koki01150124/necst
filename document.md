@@ -54,12 +54,23 @@ NECSTは，有限ビット長のジョイント・ソース・チャネル符号
 │   │   ├── train.py
 │   │   ├── visualize_results.py
 │   │   └── correspondence.md
-│   └── ex006_random_bits_figure3/    # Figure 3 左: Random bits
+│   ├── ex006_random_bits_figure3/    # Figure 3 左: Random bits
+│   │   ├── data.py
+│   │   ├── verify_dataset.py
+│   │   ├── model.py
+│   │   ├── ldpc.py
+│   │   ├── train.py
+│   │   ├── visualize_results.py
+│   │   └── correspondence.md
+│   ├── ex007_omniglot_decode_time_trained/ # Figure 3 右: 学習済みデコーダの復号時間
+│   │   ├── model.py
+│   │   ├── benchmark.py
+│   │   ├── visualize_results.py
+│   │   └── correspondence.md
+│   └── ex008_mnist_latent_interpolation/   # Figure 4: 潜在空間の補間
 │       ├── data.py
-│       ├── verify_dataset.py
 │       ├── model.py
-│       ├── ldpc.py
-│       ├── train.py
+│       ├── interpolate.py
 │       ├── visualize_results.py
 │       └── correspondence.md
 ├── third_party/
@@ -167,6 +178,34 @@ visualize_results.py
   └── 各 run の test_metrics.json，eval_sampling.json，log.json，timing.json，best_model.pth の集計 → CSV と PNG
 ```
 
+### ex007（学習済みデコーダによる Figure 3 右）
+
+```text
+benchmark.py
+  ├── model.load_all_decoders → ex005 の NECST/eps{ε}/{seed}/best_model.pth（読み取りのみ）と ex004 と同じ未学習デコーダ
+  ├── model.ex004_benchmark（time_necst_cpu / time_necst_gpu / configure_runtime / environment，読み取りのみ）
+  ├── model.ex004_ldpc_bench（run_harness，outputs/ex004_omniglot_decode_time/build/ldpc_time を再ビルドせずに使用）
+  └── datasets/ex004_omniglot_decode_time/{ldpc,phase2/received}（ex004 の符号と受信語，読み取りのみ）
+
+model.py（単体実行）
+  └── 18 チェックポイントの構造・重み・CPU/GPU forward の検証 → outputs/.../checkpoint_check.json
+
+visualize_results.py
+  └── ex007 と ex004 の timing.json，論文の読み取り値 → figures/ の CSV と PNG
+```
+
+### ex008（Figure 4 の潜在空間の補間）
+
+```text
+interpolate.py
+  ├── data.build_test_labels / select_pair（ex003 の data.py で amat を読み，torchvision MNIST テストとの対応でラベルを付ける）
+  ├── model.load_model / encode_bits / decode_probs → ex003 model.BinaryJSCC と NECST/eps0.1/0/best_model.pth（読み取りのみ）
+  └── flip_order / interpolation_path（最短 Hamming 経路）
+
+visualize_results.py
+  └── 各ペア・順序 seed の interpolation.npz と steps.csv → figures/ の PNG と CSV
+```
+
 ## 実験の実行
 
 ### ex001: Figure 2（WebP + 理想チャネル符号）
@@ -245,7 +284,7 @@ Phase 1 の結果は `outputs/ex003_binary_mnist_figure3/phase1/` に置く．�
 Burda らの IWAE 版 `chardata.mat` を公式変換スクリプトと同じ分割（train 23,845 枚，valid は train の先頭 500 枚，test 8,070 枚）で読み，0.5 を境に丸めて二値化する．符号長 200 の NECST と，潜在 100 bit をレート 1/2 LDPC（ex004 の `n200_m100_s1`）で 200 bit にする離散 VAE を比べる．500 epoch，batch 100，Adam（学習率 0.001），VIMCO（K = 5），エンコーダ L2 0.001 である．仕様の対応は `programs/ex005_binary_omniglot_figure3/correspondence.md` にまとめた．データの読み込みには `h5py` を使う（`requirements_pytorch.txt` に記載）．
 
 ```bash
-.venv_pytorch/bin/python -m pytest tests/test_binary_omniglot_figure3.py tests/test_random_bits_figure3.py -v
+.venv_pytorch/bin/python -m pytest tests/test_binary_omniglot_figure3.py tests/test_random_bits_figure3.py tests/test_omniglot_decode_time_trained.py tests/test_mnist_latent_interpolation.py -v
 # データの取得と検証（chardata.mat の SHA-256，公式 h5 との一致，重複，向き）
 .venv_pytorch/bin/python programs/ex005_binary_omniglot_figure3/verify_dataset.py
 # Phase 1: ε=0.1，seed=0，3 epoch のスモークテストと中断再開の確認（phase1_smoke/ に保存し，本学習には使わない）
@@ -282,6 +321,32 @@ Burda らの IWAE 版 `chardata.mat` を公式変換スクリプトと同じ分�
 ```
 
 各モデルは `outputs/ex006_random_bits_figure3/{NECST,VAE_LDPC}/eps{ε}/{seed}/` に置く．run ごとに `config.json`，`log.json`（epoch 0 からの学習・検証指標），`progress.jsonl`，`best_model.pth`，`last_checkpoint.pth`（Adam と乱数状態を含む），`test_metrics.json`，`eval_sampling.json`（評価 seed 1000〜1004 の再測定），`preview.npz`，`timing.json` を保存する．学習中の最新状態は `outputs/ex006_random_bits_figure3/train_status.txt`，時刻付きの各 epoch の 1 行は `train_progress.log`，失敗は `errors.jsonl` に記録する．データ検証は `dataset/`，Phase 2 の集計と時間の見積もりは `phase2/`，Figure 3（左）の再現図，学習曲線，ビット列の比較，LDPC の図と CSV は `figure3/` に置く．データと LDPC 符号は `datasets/ex006_random_bits_figure3/` に置く．
+
+### ex007: 学習済み NECST デコーダの復号時間（Figure 3 右）
+
+ex005 で学習した NECST（200 bit）の 18 モデルのデコーダと，ex004 と同じ未学習デコーダ，ex004 の LDPC（`n200_m100_s1`，最大 50 反復・早期停止）を，ex004 と同じ受信語・計測関数・設定（CPU 14 スレッド，`CUBLAS_WORKSPACE_CONFIG` なし）で測る．新たな学習は行わない．仕様の対応は `programs/ex007_omniglot_decode_time_trained/correspondence.md` にある．
+
+```bash
+# Phase 1: チェックポイント検証（別プロセス），LDPC の ex004 との照合，ε=0.1・seed 0 の短い計測（phase1/）
+.venv_pytorch/bin/python -u programs/ex007_omniglot_decode_time_trained/benchmark.py --phase 1
+# Phase 2: ε 6 点 × seed 3 × batch 1/100 × CPU/GPU と未学習，LDPC を各 10 回（完了済みは飛ばす）
+.venv_pytorch/bin/python -u programs/ex007_omniglot_decode_time_trained/benchmark.py --phase 2
+# Phase 3: 集計と図
+.venv_pytorch/bin/python programs/ex007_omniglot_decode_time_trained/visualize_results.py
+```
+
+結果は `outputs/ex007_omniglot_decode_time_trained/{NECST_CPU,NECST_GPU,NECST_CPU_UNTRAINED,NECST_GPU_UNTRAINED,LDPC_EARLY50}/bs{batch}_eps{ε}/{seed}/timing.json` に，集計 CSV と図は `figures/` に，計測条件と環境は `phase2_conditions.json` に置く．進捗は `bench_status.txt`（最新 1 行）と `progress.log` に記録する．
+
+### ex008: Figure 4（潜在空間の補間）
+
+ex003 の Binary MNIST NECST（100 bit，200 epoch，ε = 0.1，seed 0）を再学習せずに使い，6 → 3 と 8 → 4 の補間を行う．開始・終了画像は各クラスでテスト集合の最初の画像，潜在ビットはエンコーダ確率の最頻値，開始と終了で異なるビットだけを順序 seed（0，1，2）のランダムな順で 1 bit ずつ反転し，デコーダの画素確率を表示する．仕様の対応は `programs/ex008_mnist_latent_interpolation/correspondence.md` にある．
+
+```bash
+.venv_pytorch/bin/python programs/ex008_mnist_latent_interpolation/interpolate.py
+.venv_pytorch/bin/python programs/ex008_mnist_latent_interpolation/visualize_results.py
+```
+
+結果は `outputs/ex008_mnist_latent_interpolation/{6to3,8to4}/eps0.1_seed0/order{0,1,2}/`（`interpolation.npz`：入力画像，潜在ビット，反転順序，各ステップの潜在ビットと復号画像．`steps.csv`，`summary.json`），図は `figures/`，チェックポイントとラベル対応の検証は `checkpoint_check.json` と `label_check.json`，ログは `run.log` と `pytest.log` にある．テスト画像のラベル対応は `datasets/ex008_mnist_latent_interpolation/test_labels.npz` にキャッシュする．
 
 ## テスト
 
