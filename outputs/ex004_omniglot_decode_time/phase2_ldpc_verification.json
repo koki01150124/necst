@@ -1,0 +1,147 @@
+{
+  "checks": [
+    {
+      "eps": 0.0,
+      "max_iter": 50,
+      "reference": "受信語（BSC を通っていない符号語）",
+      "bits_equal": true,
+      "iterations_equal": null,
+      "valid_equal": null,
+      "harness_valid": 1000,
+      "harness_mean_iterations": 0.0,
+      "n_blocks": 1000
+    },
+    {
+      "eps": 0.0,
+      "max_iter": -50,
+      "reference": "受信語（BSC を通っていない符号語）",
+      "bits_equal": true,
+      "iterations_equal": null,
+      "valid_equal": null,
+      "harness_valid": 1000,
+      "harness_mean_iterations": 50.0,
+      "n_blocks": 1000
+    },
+    {
+      "eps": 0.1,
+      "max_iter": 50,
+      "reference": "Neal decode -t",
+      "bits_equal": true,
+      "iterations_equal": true,
+      "valid_equal": true,
+      "harness_valid": 170,
+      "neal_valid": 170,
+      "harness_mean_iterations": 43.298,
+      "n_blocks": 1000
+    },
+    {
+      "eps": 0.1,
+      "max_iter": -50,
+      "reference": "Neal decode -t",
+      "bits_equal": true,
+      "iterations_equal": true,
+      "valid_equal": true,
+      "harness_valid": 170,
+      "neal_valid": 170,
+      "harness_mean_iterations": 50.0,
+      "n_blocks": 1000
+    },
+    {
+      "eps": 0.2,
+      "max_iter": 50,
+      "reference": "Neal decode -t",
+      "bits_equal": true,
+      "iterations_equal": true,
+      "valid_equal": true,
+      "harness_valid": 0,
+      "neal_valid": 0,
+      "harness_mean_iterations": 50.0,
+      "n_blocks": 1000
+    },
+    {
+      "eps": 0.2,
+      "max_iter": -50,
+      "reference": "Neal decode -t",
+      "bits_equal": true,
+      "iterations_equal": true,
+      "valid_equal": true,
+      "harness_valid": 0,
+      "neal_valid": 0,
+      "harness_mean_iterations": 50.0,
+      "n_blocks": 1000
+    },
+    {
+      "eps": 0.3,
+      "max_iter": 50,
+      "reference": "Neal decode -t",
+      "bits_equal": true,
+      "iterations_equal": true,
+      "valid_equal": true,
+      "harness_valid": 0,
+      "neal_valid": 0,
+      "harness_mean_iterations": 50.0,
+      "n_blocks": 1000
+    },
+    {
+      "eps": 0.3,
+      "max_iter": -50,
+      "reference": "Neal decode -t",
+      "bits_equal": true,
+      "iterations_equal": true,
+      "valid_equal": true,
+      "harness_valid": 0,
+      "neal_valid": 0,
+      "harness_mean_iterations": 50.0,
+      "n_blocks": 1000
+    },
+    {
+      "eps": 0.4,
+      "max_iter": 50,
+      "reference": "Neal decode -t",
+      "bits_equal": true,
+      "iterations_equal": true,
+      "valid_equal": true,
+      "harness_valid": 0,
+      "neal_valid": 0,
+      "harness_mean_iterations": 50.0,
+      "n_blocks": 1000
+    },
+    {
+      "eps": 0.4,
+      "max_iter": -50,
+      "reference": "Neal decode -t",
+      "bits_equal": true,
+      "iterations_equal": true,
+      "valid_equal": true,
+      "harness_valid": 0,
+      "neal_valid": 0,
+      "harness_mean_iterations": 50.0,
+      "n_blocks": 1000
+    },
+    {
+      "eps": 0.5,
+      "max_iter": 50,
+      "reference": "Neal decode -t",
+      "bits_equal": true,
+      "iterations_equal": true,
+      "valid_equal": true,
+      "harness_valid": 0,
+      "neal_valid": 0,
+      "harness_mean_iterations": 50.0,
+      "n_blocks": 1000
+    },
+    {
+      "eps": 0.5,
+      "max_iter": -50,
+      "reference": "Neal decode -t",
+      "bits_equal": true,
+      "iterations_equal": true,
+      "valid_equal": true,
+      "harness_valid": 0,
+      "neal_valid": 0,
+      "harness_mean_iterations": 50.0,
+      "n_blocks": 1000
+    }
+  ],
+  "all_bits_equal": true
+}

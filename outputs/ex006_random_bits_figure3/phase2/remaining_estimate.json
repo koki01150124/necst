@@ -1,0 +1,11 @@
+{
+    "per_model_sec": {
+        "NECST": 74.02450038678944,
+        "VAE_LDPC": 79.39966815710068
+    },
+    "remaining_models": 34,
+    "sequential_sec": 2608.210865246132,
+    "sequential_hms": "0.72 h",
+    "note": "36 モデル全体（Phase 2 の 2 モデルを含む）は sequential_sec + Phase 2 の実測",
+    "total_36_sequential_sec": 2761.635033790022
+}

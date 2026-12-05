@@ -1,0 +1,43 @@
+{
+  "method": "NECST_GPU_UNTRAINED",
+  "eps": 0.1,
+  "model_eps": null,
+  "seed": 0,
+  "weights": "untrained_glorot_seed0",
+  "received_seed": 1000,
+  "cpu_threads": null,
+  "batch_size": 100,
+  "n_bits": 200,
+  "n_runs": 2,
+  "n_blocks_per_run": 10000,
+  "n_calls_per_run": 100,
+  "necst_warmup_calls": 100,
+  "ldpc_warmup_blocks": 1000,
+  "bp_iterations": 50,
+  "runs": [
+    {
+      "total_ns": 9519104,
+      "first_call_ns": 4360775,
+      "wall_ns": 8628661,
+      "loadavg_1min": 5.96240234375,
+      "run": 1,
+      "order_in_run": 0
+    },
+    {
+      "total_ns": 7873536,
+      "first_call_ns": 260628,
+      "wall_ns": 7126476,
+      "loadavg_1min": 5.96240234375,
+      "run": 2,
+      "order_in_run": 1
+    }
+  ],
+  "total_mean_s": 0.00869632,
+  "total_std_s": 0.0011635922917035846,
+  "per_block_mean_s": 8.69632e-07,
+  "per_block_std_s": 1.1635922917035847e-07,
+  "per_call_mean_s": 8.69632e-05,
+  "per_call_std_s": 1.1635922917035846e-05,
+  "per_block_median_s": 8.69632e-07,
+  "cv": 0.13380283748799315
+}

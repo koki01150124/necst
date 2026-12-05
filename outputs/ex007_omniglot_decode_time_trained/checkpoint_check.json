@@ -1,0 +1,781 @@
+{
+  "n_models": 18,
+  "all_ok": true,
+  "untrained_seed": 0,
+  "models": [
+    {
+      "eps": 0.0,
+      "seed": 0,
+      "checkpoint": "outputs/ex005_binary_omniglot_figure3/NECST/eps0.0/0/best_model.pth",
+      "checkpoint_sha256": "4196326e0f319e88720a43c79c93c9330834cab800f47b2aab66314a0f53ca75",
+      "exists": true,
+      "config_noise": 0.0,
+      "config_n_bits": 200,
+      "config_method": "NECST",
+      "class": "BinaryDecoder",
+      "same_class_as_ex004": true,
+      "param_shapes": {
+        "fc1.weight": [
+          500,
+          200
+        ],
+        "fc2.weight": [
+          500,
+          500
+        ],
+        "fc_out.weight": [
+          784,
+          500
+        ]
+      },
+      "same_param_shapes_as_ex004": true,
+      "input_bits": 200,
+      "output_logits": 784,
+      "n_parameters": 742000,
+      "weights_equal_checkpoint": true,
+      "weights_differ_from_untrained": true,
+      "output_shape_cpu": [
+        100,
+        784
+      ],
+      "output_shape_untrained": [
+        100,
+        784
+      ],
+      "output_finite": true,
+      "gpu_forward_ok": true,
+      "max_abs_diff_cpu_gpu": 6.103515625e-05
+    },
+    {
+      "eps": 0.0,
+      "seed": 1,
+      "checkpoint": "outputs/ex005_binary_omniglot_figure3/NECST/eps0.0/1/best_model.pth",
+      "checkpoint_sha256": "b5bfbaa92861e89b0965f81d997d947ade26c4e5d86aaaeaf60cee2a8e05e297",
+      "exists": true,
+      "config_noise": 0.0,
+      "config_n_bits": 200,
+      "config_method": "NECST",
+      "class": "BinaryDecoder",
+      "same_class_as_ex004": true,
+      "param_shapes": {
+        "fc1.weight": [
+          500,
+          200
+        ],
+        "fc2.weight": [
+          500,
+          500
+        ],
+        "fc_out.weight": [
+          784,
+          500
+        ]
+      },
+      "same_param_shapes_as_ex004": true,
+      "input_bits": 200,
+      "output_logits": 784,
+      "n_parameters": 742000,
+      "weights_equal_checkpoint": true,
+      "weights_differ_from_untrained": true,
+      "output_shape_cpu": [
+        100,
+        784
+      ],
+      "output_shape_untrained": [
+        100,
+        784
+      ],
+      "output_finite": true,
+      "gpu_forward_ok": true,
+      "max_abs_diff_cpu_gpu": 6.103515625e-05
+    },
+    {
+      "eps": 0.0,
+      "seed": 2,
+      "checkpoint": "outputs/ex005_binary_omniglot_figure3/NECST/eps0.0/2/best_model.pth",
+      "checkpoint_sha256": "1ba4f04c68ad2528581feb37b70065d804bced71e32fc480f869d7a02b1c1310",
+      "exists": true,
+      "config_noise": 0.0,
+      "config_n_bits": 200,
+      "config_method": "NECST",
+      "class": "BinaryDecoder",
+      "same_class_as_ex004": true,
+      "param_shapes": {
+        "fc1.weight": [
+          500,
+          200
+        ],
+        "fc2.weight": [
+          500,
+          500
+        ],
+        "fc_out.weight": [
+          784,
+          500
+        ]
+      },
+      "same_param_shapes_as_ex004": true,
+      "input_bits": 200,
+      "output_logits": 784,
+      "n_parameters": 742000,
+      "weights_equal_checkpoint": true,
+      "weights_differ_from_untrained": true,
+      "output_shape_cpu": [
+        100,
+        784
+      ],
+      "output_shape_untrained": [
+        100,
+        784
+      ],
+      "output_finite": true,
+      "gpu_forward_ok": true,
+      "max_abs_diff_cpu_gpu": 5.340576171875e-05
+    },
+    {
+      "eps": 0.1,
+      "seed": 0,
+      "checkpoint": "outputs/ex005_binary_omniglot_figure3/NECST/eps0.1/0/best_model.pth",
+      "checkpoint_sha256": "33201b5f1478da8758c6d3310f5f0a8a74a1790e9349d237ed5d626a534d7432",
+      "exists": true,
+      "config_noise": 0.1,
+      "config_n_bits": 200,
+      "config_method": "NECST",
+      "class": "BinaryDecoder",
+      "same_class_as_ex004": true,
+      "param_shapes": {
+        "fc1.weight": [
+          500,
+          200
+        ],
+        "fc2.weight": [
+          500,
+          500
+        ],
+        "fc_out.weight": [
+          784,
+          500
+        ]
+      },
+      "same_param_shapes_as_ex004": true,
+      "input_bits": 200,
+      "output_logits": 784,
+      "n_parameters": 742000,
+      "weights_equal_checkpoint": true,
+      "weights_differ_from_untrained": true,
+      "output_shape_cpu": [
+        100,
+        784
+      ],
+      "output_shape_untrained": [
+        100,
+        784
+      ],
+      "output_finite": true,
+      "gpu_forward_ok": true,
+      "max_abs_diff_cpu_gpu": 2.288818359375e-05
+    },
+    {
+      "eps": 0.1,
+      "seed": 1,
+      "checkpoint": "outputs/ex005_binary_omniglot_figure3/NECST/eps0.1/1/best_model.pth",
+      "checkpoint_sha256": "52e75a5fbd41751b3d7839a9c45a0331ea785b4433ea89d01de465bea17bd62b",
+      "exists": true,
+      "config_noise": 0.1,
+      "config_n_bits": 200,
+      "config_method": "NECST",
+      "class": "BinaryDecoder",
+      "same_class_as_ex004": true,
+      "param_shapes": {
+        "fc1.weight": [
+          500,
+          200
+        ],
+        "fc2.weight": [
+          500,
+          500
+        ],
+        "fc_out.weight": [
+          784,
+          500
+        ]
+      },
+      "same_param_shapes_as_ex004": true,
+      "input_bits": 200,
+      "output_logits": 784,
+      "n_parameters": 742000,
+      "weights_equal_checkpoint": true,
+      "weights_differ_from_untrained": true,
+      "output_shape_cpu": [
+        100,
+        784
+      ],
+      "output_shape_untrained": [
+        100,
+        784
+      ],
+      "output_finite": true,
+      "gpu_forward_ok": true,
+      "max_abs_diff_cpu_gpu": 1.9073486328125e-05
+    },
+    {
+      "eps": 0.1,
+      "seed": 2,
+      "checkpoint": "outputs/ex005_binary_omniglot_figure3/NECST/eps0.1/2/best_model.pth",
+      "checkpoint_sha256": "9e64f2c1e7811d14b43c7c0e9da0d210a5c90474cb4cefd779827f734ea6b6de",
+      "exists": true,
+      "config_noise": 0.1,
+      "config_n_bits": 200,
+      "config_method": "NECST",
+      "class": "BinaryDecoder",
+      "same_class_as_ex004": true,
+      "param_shapes": {
+        "fc1.weight": [
+          500,
+          200
+        ],
+        "fc2.weight": [
+          500,
+          500
+        ],
+        "fc_out.weight": [
+          784,
+          500
+        ]
+      },
+      "same_param_shapes_as_ex004": true,
+      "input_bits": 200,
+      "output_logits": 784,
+      "n_parameters": 742000,
+      "weights_equal_checkpoint": true,
+      "weights_differ_from_untrained": true,
+      "output_shape_cpu": [
+        100,
+        784
+      ],
+      "output_shape_untrained": [
+        100,
+        784
+      ],
+      "output_finite": true,
+      "gpu_forward_ok": true,
+      "max_abs_diff_cpu_gpu": 1.9073486328125e-05
+    },
+    {
+      "eps": 0.2,
+      "seed": 0,
+      "checkpoint": "outputs/ex005_binary_omniglot_figure3/NECST/eps0.2/0/best_model.pth",
+      "checkpoint_sha256": "f7faa014e4f2d7ecec37a1a05e717e664f4556b4904c6e048a5bb8628dfea45c",
+      "exists": true,
+      "config_noise": 0.2,
+      "config_n_bits": 200,
+      "config_method": "NECST",
+      "class": "BinaryDecoder",
+      "same_class_as_ex004": true,
+      "param_shapes": {
+        "fc1.weight": [
+          500,
+          200
+        ],
+        "fc2.weight": [
+          500,
+          500
+        ],
+        "fc_out.weight": [
+          784,
+          500
+        ]
+      },
+      "same_param_shapes_as_ex004": true,
+      "input_bits": 200,
+      "output_logits": 784,
+      "n_parameters": 742000,
+      "weights_equal_checkpoint": true,
+      "weights_differ_from_untrained": true,
+      "output_shape_cpu": [
+        100,
+        784
+      ],
+      "output_shape_untrained": [
+        100,
+        784
+      ],
+      "output_finite": true,
+      "gpu_forward_ok": true,
+      "max_abs_diff_cpu_gpu": 2.47955322265625e-05
+    },
+    {
+      "eps": 0.2,
+      "seed": 1,
+      "checkpoint": "outputs/ex005_binary_omniglot_figure3/NECST/eps0.2/1/best_model.pth",
+      "checkpoint_sha256": "2cebf6faecac8b93ee4fdfbaf706e9bb6d2ee87bf072825802a2bb6afe34d18c",
+      "exists": true,
+      "config_noise": 0.2,
+      "config_n_bits": 200,
+      "config_method": "NECST",
+      "class": "BinaryDecoder",
+      "same_class_as_ex004": true,
+      "param_shapes": {
+        "fc1.weight": [
+          500,
+          200
+        ],
+        "fc2.weight": [
+          500,
+          500
+        ],
+        "fc_out.weight": [
+          784,
+          500
+        ]
+      },
+      "same_param_shapes_as_ex004": true,
+      "input_bits": 200,
+      "output_logits": 784,
+      "n_parameters": 742000,
+      "weights_equal_checkpoint": true,
+      "weights_differ_from_untrained": true,
+      "output_shape_cpu": [
+        100,
+        784
+      ],
+      "output_shape_untrained": [
+        100,
+        784
+      ],
+      "output_finite": true,
+      "gpu_forward_ok": true,
+      "max_abs_diff_cpu_gpu": 1.9073486328125e-05
+    },
+    {
+      "eps": 0.2,
+      "seed": 2,
+      "checkpoint": "outputs/ex005_binary_omniglot_figure3/NECST/eps0.2/2/best_model.pth",
+      "checkpoint_sha256": "1a3a3a4e580380cbeaee2d160500aa124b39a8a312b60b668ee1252d81ee985b",
+      "exists": true,
+      "config_noise": 0.2,
+      "config_n_bits": 200,
+      "config_method": "NECST",
+      "class": "BinaryDecoder",
+      "same_class_as_ex004": true,
+      "param_shapes": {
+        "fc1.weight": [
+          500,
+          200
+        ],
+        "fc2.weight": [
+          500,
+          500
+        ],
+        "fc_out.weight": [
+          784,
+          500
+        ]
+      },
+      "same_param_shapes_as_ex004": true,
+      "input_bits": 200,
+      "output_logits": 784,
+      "n_parameters": 742000,
+      "weights_equal_checkpoint": true,
+      "weights_differ_from_untrained": true,
+      "output_shape_cpu": [
+        100,
+        784
+      ],
+      "output_shape_untrained": [
+        100,
+        784
+      ],
+      "output_finite": true,
+      "gpu_forward_ok": true,
+      "max_abs_diff_cpu_gpu": 1.9073486328125e-05
+    },
+    {
+      "eps": 0.3,
+      "seed": 0,
+      "checkpoint": "outputs/ex005_binary_omniglot_figure3/NECST/eps0.3/0/best_model.pth",
+      "checkpoint_sha256": "411cb6208b09fd7d9d648e1f5810ff8942e26a6c1b0ea55f2049cb5a77daf3ba",
+      "exists": true,
+      "config_noise": 0.3,
+      "config_n_bits": 200,
+      "config_method": "NECST",
+      "class": "BinaryDecoder",
+      "same_class_as_ex004": true,
+      "param_shapes": {
+        "fc1.weight": [
+          500,
+          200
+        ],
+        "fc2.weight": [
+          500,
+          500
+        ],
+        "fc_out.weight": [
+          784,
+          500
+        ]
+      },
+      "same_param_shapes_as_ex004": true,
+      "input_bits": 200,
+      "output_logits": 784,
+      "n_parameters": 742000,
+      "weights_equal_checkpoint": true,
+      "weights_differ_from_untrained": true,
+      "output_shape_cpu": [
+        100,
+        784
+      ],
+      "output_shape_untrained": [
+        100,
+        784
+      ],
+      "output_finite": true,
+      "gpu_forward_ok": true,
+      "max_abs_diff_cpu_gpu": 3.0517578125e-05
+    },
+    {
+      "eps": 0.3,
+      "seed": 1,
+      "checkpoint": "outputs/ex005_binary_omniglot_figure3/NECST/eps0.3/1/best_model.pth",
+      "checkpoint_sha256": "b4cc6fb5ff5ab7bed6e97bf0c336f3d35e3d964cdfe1315354572d1d5f05d704",
+      "exists": true,
+      "config_noise": 0.3,
+      "config_n_bits": 200,
+      "config_method": "NECST",
+      "class": "BinaryDecoder",
+      "same_class_as_ex004": true,
+      "param_shapes": {
+        "fc1.weight": [
+          500,
+          200
+        ],
+        "fc2.weight": [
+          500,
+          500
+        ],
+        "fc_out.weight": [
+          784,
+          500
+        ]
+      },
+      "same_param_shapes_as_ex004": true,
+      "input_bits": 200,
+      "output_logits": 784,
+      "n_parameters": 742000,
+      "weights_equal_checkpoint": true,
+      "weights_differ_from_untrained": true,
+      "output_shape_cpu": [
+        100,
+        784
+      ],
+      "output_shape_untrained": [
+        100,
+        784
+      ],
+      "output_finite": true,
+      "gpu_forward_ok": true,
+      "max_abs_diff_cpu_gpu": 3.0517578125e-05
+    },
+    {
+      "eps": 0.3,
+      "seed": 2,
+      "checkpoint": "outputs/ex005_binary_omniglot_figure3/NECST/eps0.3/2/best_model.pth",
+      "checkpoint_sha256": "8505f6fe9345c39c785aa854e35bbbd1dd39a66db49460cb65b7b224b12a2948",
+      "exists": true,
+      "config_noise": 0.3,
+      "config_n_bits": 200,
+      "config_method": "NECST",
+      "class": "BinaryDecoder",
+      "same_class_as_ex004": true,
+      "param_shapes": {
+        "fc1.weight": [
+          500,
+          200
+        ],
+        "fc2.weight": [
+          500,
+          500
+        ],
+        "fc_out.weight": [
+          784,
+          500
+        ]
+      },
+      "same_param_shapes_as_ex004": true,
+      "input_bits": 200,
+      "output_logits": 784,
+      "n_parameters": 742000,
+      "weights_equal_checkpoint": true,
+      "weights_differ_from_untrained": true,
+      "output_shape_cpu": [
+        100,
+        784
+      ],
+      "output_shape_untrained": [
+        100,
+        784
+      ],
+      "output_finite": true,
+      "gpu_forward_ok": true,
+      "max_abs_diff_cpu_gpu": 2.6702880859375e-05
+    },
+    {
+      "eps": 0.4,
+      "seed": 0,
+      "checkpoint": "outputs/ex005_binary_omniglot_figure3/NECST/eps0.4/0/best_model.pth",
+      "checkpoint_sha256": "e443f8496697f1fdd29697ddb961f58bd64c425a7fca0b85ee81c95df5604521",
+      "exists": true,
+      "config_noise": 0.4,
+      "config_n_bits": 200,
+      "config_method": "NECST",
+      "class": "BinaryDecoder",
+      "same_class_as_ex004": true,
+      "param_shapes": {
+        "fc1.weight": [
+          500,
+          200
+        ],
+        "fc2.weight": [
+          500,
+          500
+        ],
+        "fc_out.weight": [
+          784,
+          500
+        ]
+      },
+      "same_param_shapes_as_ex004": true,
+      "input_bits": 200,
+      "output_logits": 784,
+      "n_parameters": 742000,
+      "weights_equal_checkpoint": true,
+      "weights_differ_from_untrained": true,
+      "output_shape_cpu": [
+        100,
+        784
+      ],
+      "output_shape_untrained": [
+        100,
+        784
+      ],
+      "output_finite": true,
+      "gpu_forward_ok": true,
+      "max_abs_diff_cpu_gpu": 3.0517578125e-05
+    },
+    {
+      "eps": 0.4,
+      "seed": 1,
+      "checkpoint": "outputs/ex005_binary_omniglot_figure3/NECST/eps0.4/1/best_model.pth",
+      "checkpoint_sha256": "d24fbb933cccd23d4ca06ade27756fd05aec6ba719089399f76335a980ed7be0",
+      "exists": true,
+      "config_noise": 0.4,
+      "config_n_bits": 200,
+      "config_method": "NECST",
+      "class": "BinaryDecoder",
+      "same_class_as_ex004": true,
+      "param_shapes": {
+        "fc1.weight": [
+          500,
+          200
+        ],
+        "fc2.weight": [
+          500,
+          500
+        ],
+        "fc_out.weight": [
+          784,
+          500
+        ]
+      },
+      "same_param_shapes_as_ex004": true,
+      "input_bits": 200,
+      "output_logits": 784,
+      "n_parameters": 742000,
+      "weights_equal_checkpoint": true,
+      "weights_differ_from_untrained": true,
+      "output_shape_cpu": [
+        100,
+        784
+      ],
+      "output_shape_untrained": [
+        100,
+        784
+      ],
+      "output_finite": true,
+      "gpu_forward_ok": true,
+      "max_abs_diff_cpu_gpu": 2.47955322265625e-05
+    },
+    {
+      "eps": 0.4,
+      "seed": 2,
+      "checkpoint": "outputs/ex005_binary_omniglot_figure3/NECST/eps0.4/2/best_model.pth",
+      "checkpoint_sha256": "a913017831edc54ba16cd101c39a1d94070b7036f9e6a46cb50291002f76528c",
+      "exists": true,
+      "config_noise": 0.4,
+      "config_n_bits": 200,
+      "config_method": "NECST",
+      "class": "BinaryDecoder",
+      "same_class_as_ex004": true,
+      "param_shapes": {
+        "fc1.weight": [
+          500,
+          200
+        ],
+        "fc2.weight": [
+          500,
+          500
+        ],
+        "fc_out.weight": [
+          784,
+          500
+        ]
+      },
+      "same_param_shapes_as_ex004": true,
+      "input_bits": 200,
+      "output_logits": 784,
+      "n_parameters": 742000,
+      "weights_equal_checkpoint": true,
+      "weights_differ_from_untrained": true,
+      "output_shape_cpu": [
+        100,
+        784
+      ],
+      "output_shape_untrained": [
+        100,
+        784
+      ],
+      "output_finite": true,
+      "gpu_forward_ok": true,
+      "max_abs_diff_cpu_gpu": 3.0517578125e-05
+    },
+    {
+      "eps": 0.5,
+      "seed": 0,
+      "checkpoint": "outputs/ex005_binary_omniglot_figure3/NECST/eps0.5/0/best_model.pth",
+      "checkpoint_sha256": "a5185fa37be1bc4e7a26bbda1263fa6dee1e4396f2e0a6d254289ae21b825ac9",
+      "exists": true,
+      "config_noise": 0.5,
+      "config_n_bits": 200,
+      "config_method": "NECST",
+      "class": "BinaryDecoder",
+      "same_class_as_ex004": true,
+      "param_shapes": {
+        "fc1.weight": [
+          500,
+          200
+        ],
+        "fc2.weight": [
+          500,
+          500
+        ],
+        "fc_out.weight": [
+          784,
+          500
+        ]
+      },
+      "same_param_shapes_as_ex004": true,
+      "input_bits": 200,
+      "output_logits": 784,
+      "n_parameters": 742000,
+      "weights_equal_checkpoint": true,
+      "weights_differ_from_untrained": true,
+      "output_shape_cpu": [
+        100,
+        784
+      ],
+      "output_shape_untrained": [
+        100,
+        784
+      ],
+      "output_finite": true,
+      "gpu_forward_ok": true,
+      "max_abs_diff_cpu_gpu": 1.71661376953125e-05
+    },
+    {
+      "eps": 0.5,
+      "seed": 1,
+      "checkpoint": "outputs/ex005_binary_omniglot_figure3/NECST/eps0.5/1/best_model.pth",
+      "checkpoint_sha256": "77aaccff3726c35af3cf48f3f50efccbf86cf46158cba5c6046cd3b93078e43c",
+      "exists": true,
+      "config_noise": 0.5,
+      "config_n_bits": 200,
+      "config_method": "NECST",
+      "class": "BinaryDecoder",
+      "same_class_as_ex004": true,
+      "param_shapes": {
+        "fc1.weight": [
+          500,
+          200
+        ],
+        "fc2.weight": [
+          500,
+          500
+        ],
+        "fc_out.weight": [
+          784,
+          500
+        ]
+      },
+      "same_param_shapes_as_ex004": true,
+      "input_bits": 200,
+      "output_logits": 784,
+      "n_parameters": 742000,
+      "weights_equal_checkpoint": true,
+      "weights_differ_from_untrained": true,
+      "output_shape_cpu": [
+        100,
+        784
+      ],
+      "output_shape_untrained": [
+        100,
+        784
+      ],
+      "output_finite": true,
+      "gpu_forward_ok": true,
+      "max_abs_diff_cpu_gpu": 7.62939453125e-06
+    },
+    {
+      "eps": 0.5,
+      "seed": 2,
+      "checkpoint": "outputs/ex005_binary_omniglot_figure3/NECST/eps0.5/2/best_model.pth",
+      "checkpoint_sha256": "343b9b6bef56240d6d538771149871af9475ce604fed37129d23312954ebfc7b",
+      "exists": true,
+      "config_noise": 0.5,
+      "config_n_bits": 200,
+      "config_method": "NECST",
+      "class": "BinaryDecoder",
+      "same_class_as_ex004": true,
+      "param_shapes": {
+        "fc1.weight": [
+          500,
+          200
+        ],
+        "fc2.weight": [
+          500,
+          500
+        ],
+        "fc_out.weight": [
+          784,
+          500
+        ]
+      },
+      "same_param_shapes_as_ex004": true,
+      "input_bits": 200,
+      "output_logits": 784,
+      "n_parameters": 742000,
+      "weights_equal_checkpoint": true,
+      "weights_differ_from_untrained": true,
+      "output_shape_cpu": [
+        100,
+        784
+      ],
+      "output_shape_untrained": [
+        100,
+        784
+      ],
+      "output_finite": true,
+      "gpu_forward_ok": true,
+      "max_abs_diff_cpu_gpu": 1.71661376953125e-05
+    }
+  ]
+}

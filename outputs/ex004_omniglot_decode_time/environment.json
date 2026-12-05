@@ -1,0 +1,54 @@
+{
+  "environment": {
+    "platform": "Linux-6.18.40.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "python": "3.11.16",
+    "cpu": "Intel(R) Core(TM) i7-14700KF",
+    "logical_cpus": 28,
+    "torch": "2.5.1+cu124",
+    "numpy": "2.1.3",
+    "torch_default_threads": 14,
+    "torch_interop_threads": 14,
+    "mkldnn": true,
+    "torch_parallel_info": "ATen/Parallel:\n\tat::get_num_threads() : 14\n\tat::get_num_interop_threads() : 14\nOpenMP 201511 (a.k.a. OpenMP 4.5)\n\tomp_get_max_threads() : 14\nIntel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications\n\tmkl_get_max_threads() : 14\nIntel(R) MKL-DNN v3.5.3 (Git Hash 66f0cb9eb66affd2da3bf5f8d897376f04aae6af)\nstd::thread::hardware_concurrency() : 28\nEnvironment variables:\n\tOMP_NUM_THREADS : [not set]\n\tMKL_NUM_THREADS : [not set]\nATen parallel backend: OpenMP\n",
+    "execution": "PyTorch eager，float32，model.eval()，torch.inference_mode()，torch.compile なし",
+    "deterministic_algorithms": false,
+    "cudnn_benchmark": false,
+    "matmul_allow_tf32": false,
+    "cuda_available": true,
+    "compiler": "cc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "cuda_runtime": "12.4",
+    "cudnn": 90100,
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "nvidia_smi": "591.86, 24576 MiB"
+  },
+  "runtime": {
+    "deterministic_algorithms": false,
+    "cublas_workspace_config": null,
+    "cudnn_deterministic": true,
+    "cudnn_benchmark": false
+  },
+  "build": {
+    "harness": "/home/user/workspace/necst/outputs/ex004_omniglot_decode_time/build/ldpc_time",
+    "compiler": "cc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "harness_flags": [
+      "-O"
+    ],
+    "neal_flags": "cc -c -O（third_party/LDPC-codes/Makefile）",
+    "neal_objects": [
+      "mod2sparse.o",
+      "mod2dense.o",
+      "mod2convert.o",
+      "enc.o",
+      "check.o",
+      "rcode.o",
+      "rand.o",
+      "alloc.o",
+      "intio.o",
+      "blockio.o",
+      "dec.o",
+      "open.o",
+      "channel.o"
+    ],
+    "timer": "clock_gettime(CLOCK_MONOTONIC)"
+  }
+}

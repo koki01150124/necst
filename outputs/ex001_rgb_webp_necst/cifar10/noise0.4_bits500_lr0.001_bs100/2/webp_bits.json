@@ -1,0 +1,17 @@
+{
+    "dataset": "cifar10",
+    "noise": 0.4,
+    "seed": 2,
+    "n_bits_m": 500,
+    "n_images": 1000,
+    "mean_necst_l2_sum": 112.18026733398438,
+    "std_necst_l2_sum": 52.86761474609375,
+    "mean_webp_payload_bits": 799.056,
+    "std_webp_payload_bits": 141.60483322539804,
+    "std_additional_bits_vs_m": 4874.620687312329,
+    "mean_webp_achieved_l2": 14.175495846748351,
+    "bsc_capacity": 0.02904940554533142,
+    "mean_ideal_channel_bits": 27506.79351262724,
+    "additional_bits_vs_m": 27006.79351262724,
+    "run_dir": "/home/user/workspace/necst/outputs/ex001_rgb_webp_necst/cifar10/noise0.4_bits500_lr0.001_bs100/2"
+}

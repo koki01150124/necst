@@ -1,0 +1,21 @@
+{
+    "loss": 0.17572720043361187,
+    "hamming_rate": 0.08279553171247243,
+    "mean_bce": 0.17572720043361187,
+    "bce_sum": 137.77012336730957,
+    "prob_mse": 0.05667954873293638,
+    "hard_l2_sum": 64.91169845581055,
+    "checkpoint": "best_val_mean_bce",
+    "eval_seed": 0,
+    "channel_path": "ldpc",
+    "ldpc_hamming_rate": 0.08185433596372604,
+    "ldpc_mean_bce": 0.17400330305099487,
+    "ldpc_bce_sum": 136.41859436035156,
+    "ldpc_hard_l2_sum": 64.17379760742188,
+    "ldpc_prob_mse": 0.05609452724456787,
+    "ldpc_n_blocks": 10000.0,
+    "ldpc_n_invalid": 7340.0,
+    "ldpc_mean_iterations": 38.7497,
+    "ldpc_flip_rate": 0.100242,
+    "ldpc_transmitted_bits": 100.0
+}

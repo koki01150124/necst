@@ -1,0 +1,107 @@
+{
+  "method": "NECST_CPU_UNTRAINED",
+  "eps": 0.1,
+  "model_eps": null,
+  "seed": 0,
+  "weights": "untrained_glorot_seed0",
+  "received_seed": 1000,
+  "cpu_threads": 14,
+  "batch_size": 1,
+  "n_bits": 200,
+  "n_runs": 10,
+  "n_blocks_per_run": 10000,
+  "n_calls_per_run": 10000,
+  "necst_warmup_calls": 100,
+  "ldpc_warmup_blocks": 1000,
+  "bp_iterations": 50,
+  "runs": [
+    {
+      "total_ns": 340543579,
+      "first_call_ns": 315384,
+      "threads": 14,
+      "loadavg_1min": 8.4296875,
+      "run": 1,
+      "order_in_run": 0
+    },
+    {
+      "total_ns": 322796706,
+      "first_call_ns": 316694,
+      "threads": 14,
+      "loadavg_1min": 8.4296875,
+      "run": 2,
+      "order_in_run": 3
+    },
+    {
+      "total_ns": 375545909,
+      "first_call_ns": 314170,
+      "threads": 14,
+      "loadavg_1min": 9.1962890625,
+      "run": 3,
+      "order_in_run": 2
+    },
+    {
+      "total_ns": 347478461,
+      "first_call_ns": 292453,
+      "threads": 14,
+      "loadavg_1min": 9.1962890625,
+      "run": 4,
+      "order_in_run": 1
+    },
+    {
+      "total_ns": 361880798,
+      "first_call_ns": 315657,
+      "threads": 14,
+      "loadavg_1min": 9.1962890625,
+      "run": 5,
+      "order_in_run": 0
+    },
+    {
+      "total_ns": 351488090,
+      "first_call_ns": 272284,
+      "threads": 14,
+      "loadavg_1min": 9.9013671875,
+      "run": 6,
+      "order_in_run": 3
+    },
+    {
+      "total_ns": 329455310,
+      "first_call_ns": 233209,
+      "threads": 14,
+      "loadavg_1min": 9.9013671875,
+      "run": 7,
+      "order_in_run": 2
+    },
+    {
+      "total_ns": 344892766,
+      "first_call_ns": 420160,
+      "threads": 14,
+      "loadavg_1min": 9.9013671875,
+      "run": 8,
+      "order_in_run": 1
+    },
+    {
+      "total_ns": 425697459,
+      "first_call_ns": 379499,
+      "threads": 14,
+      "loadavg_1min": 9.9013671875,
+      "run": 9,
+      "order_in_run": 0
+    },
+    {
+      "total_ns": 370267461,
+      "first_call_ns": 304726,
+      "threads": 14,
+      "loadavg_1min": 10.55029296875,
+      "run": 10,
+      "order_in_run": 3
+    }
+  ],
+  "total_mean_s": 0.3570046539000001,
+  "total_std_s": 0.029307098380372678,
+  "per_block_mean_s": 3.570046539000001e-05,
+  "per_block_std_s": 2.930709838037268e-06,
+  "per_call_mean_s": 3.570046539000001e-05,
+  "per_call_std_s": 2.930709838037268e-06,
+  "per_block_median_s": 3.494832755e-05,
+  "cv": 0.08209164239237575
+}

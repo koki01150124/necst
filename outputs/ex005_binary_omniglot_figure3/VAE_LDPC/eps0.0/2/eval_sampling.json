@@ -1,0 +1,12 @@
+{
+    "eval_seed_a": 2,
+    "eval_seed_b": 3,
+    "hamming_a": 0.04828082491751054,
+    "hamming_b": 0.048363488894579136,
+    "mean_bce_a": 0.13715375105872327,
+    "mean_bce_b": 0.13708114492922763,
+    "ldpc_hamming_a": 0.0482809878885746,
+    "ldpc_hamming_b": 0.048363491892814636,
+    "ldpc_check_fail_rate_b": 0.0,
+    "ldpc_info_bit_error_rate_b": 0.0
+}

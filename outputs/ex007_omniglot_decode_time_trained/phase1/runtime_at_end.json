@@ -1,0 +1,5 @@
+{
+  "deterministic_algorithms": false,
+  "cublas_workspace_config": null,
+  "torch_threads": 14
+}

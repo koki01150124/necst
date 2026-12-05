@@ -1,0 +1,125 @@
+{
+  "all_equal": true,
+  "rows": [
+    {
+      "eps": 0.0,
+      "batch": 1,
+      "decoded_equal_ex004": true,
+      "mean_iterations": 0.0,
+      "ex004_mean_iterations": 0.0,
+      "valid_rate": 1.0,
+      "ex004_valid_rate": 1.0,
+      "n_zero_iteration_blocks": 10000
+    },
+    {
+      "eps": 0.0,
+      "batch": 100,
+      "decoded_equal_ex004": true,
+      "mean_iterations": 0.0,
+      "ex004_mean_iterations": 0.0,
+      "valid_rate": 1.0,
+      "ex004_valid_rate": 1.0,
+      "n_zero_iteration_blocks": 10000
+    },
+    {
+      "eps": 0.1,
+      "batch": 1,
+      "decoded_equal_ex004": true,
+      "mean_iterations": 43.2061,
+      "ex004_mean_iterations": 43.2061,
+      "valid_rate": 0.1769,
+      "ex004_valid_rate": 0.1769,
+      "n_zero_iteration_blocks": 0
+    },
+    {
+      "eps": 0.1,
+      "batch": 100,
+      "decoded_equal_ex004": true,
+      "mean_iterations": 43.2061,
+      "ex004_mean_iterations": 43.2061,
+      "valid_rate": 0.1769,
+      "ex004_valid_rate": 0.1769,
+      "n_zero_iteration_blocks": 0
+    },
+    {
+      "eps": 0.2,
+      "batch": 1,
+      "decoded_equal_ex004": true,
+      "mean_iterations": 50.0,
+      "ex004_mean_iterations": 50.0,
+      "valid_rate": 0.0,
+      "ex004_valid_rate": 0.0,
+      "n_zero_iteration_blocks": 0
+    },
+    {
+      "eps": 0.2,
+      "batch": 100,
+      "decoded_equal_ex004": true,
+      "mean_iterations": 50.0,
+      "ex004_mean_iterations": 50.0,
+      "valid_rate": 0.0,
+      "ex004_valid_rate": 0.0,
+      "n_zero_iteration_blocks": 0
+    },
+    {
+      "eps": 0.3,
+      "batch": 1,
+      "decoded_equal_ex004": true,
+      "mean_iterations": 50.0,
+      "ex004_mean_iterations": 50.0,
+      "valid_rate": 0.0,
+      "ex004_valid_rate": 0.0,
+      "n_zero_iteration_blocks": 0
+    },
+    {
+      "eps": 0.3,
+      "batch": 100,
+      "decoded_equal_ex004": true,
+      "mean_iterations": 50.0,
+      "ex004_mean_iterations": 50.0,
+      "valid_rate": 0.0,
+      "ex004_valid_rate": 0.0,
+      "n_zero_iteration_blocks": 0
+    },
+    {
+      "eps": 0.4,
+      "batch": 1,
+      "decoded_equal_ex004": true,
+      "mean_iterations": 50.0,
+      "ex004_mean_iterations": 50.0,
+      "valid_rate": 0.0,
+      "ex004_valid_rate": 0.0,
+      "n_zero_iteration_blocks": 0
+    },
+    {
+      "eps": 0.4,
+      "batch": 100,
+      "decoded_equal_ex004": true,
+      "mean_iterations": 50.0,
+      "ex004_mean_iterations": 50.0,
+      "valid_rate": 0.0,
+      "ex004_valid_rate": 0.0,
+      "n_zero_iteration_blocks": 0
+    },
+    {
+      "eps": 0.5,
+      "batch": 1,
+      "decoded_equal_ex004": true,
+      "mean_iterations": 50.0,
+      "ex004_mean_iterations": 50.0,
+      "valid_rate": 0.0,
+      "ex004_valid_rate": 0.0,
+      "n_zero_iteration_blocks": 0
+    },
+    {
+      "eps": 0.5,
+      "batch": 100,
+      "decoded_equal_ex004": true,
+      "mean_iterations": 50.0,
+      "ex004_mean_iterations": 50.0,
+      "valid_rate": 0.0,
+      "ex004_valid_rate": 0.0,
+      "n_zero_iteration_blocks": 0
+    }
+  ]
+}

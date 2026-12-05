@@ -1,0 +1,148 @@
+{
+    "source": {
+        "file": "datasets/ex005_binary_omniglot_figure3/raw/chardata.mat",
+        "url": "https://github.com/yburda/iwae/raw/master/datasets/OMNIGLOT/chardata.mat",
+        "sha256": "871ca0a671148720a9a83a70dd4db336e303db0d8ecf9a7b7cdbe2b99b1c34eb",
+        "keys": {
+            "data": [
+                784,
+                24345
+            ],
+            "target": [
+                50,
+                24345
+            ],
+            "targetchar": [
+                1,
+                24345
+            ],
+            "testdata": [
+                784,
+                8070
+            ],
+            "testtarget": [
+                50,
+                8070
+            ],
+            "testtargetchar": [
+                1,
+                8070
+            ]
+        },
+        "dtype_data": "float64"
+    },
+    "split_rule": {
+        "train": "round(data.T[0:23845])",
+        "valid": "round(data.T[0:500])",
+        "test": "round(testdata.T[0:8070])",
+        "unused": "data.T[23845:24345] (500 images)",
+        "reshape": "data.T[i] as 784-vector, official reshape (1,1,28,28) in C order"
+    },
+    "counts": {
+        "train": 23845,
+        "valid": 500,
+        "test": 8070
+    },
+    "expected_counts": {
+        "train": 23845,
+        "valid": 500,
+        "test": 8070
+    },
+    "pixel_values": {
+        "train": [
+            0,
+            1
+        ],
+        "valid": [
+            0,
+            1
+        ],
+        "test": [
+            0,
+            1
+        ]
+    },
+    "binarization": {
+        "data_min": 0.0,
+        "data_max": 1.0,
+        "data_frac_exact_half": 0.0,
+        "data_frac_strictly_between_0_1": 0.43750178136565776,
+        "data_frac_between_0.4_0.6": 0.020892799510438802,
+        "data_round_equals_threshold_gt_0.5": 1,
+        "data_binarized_one_rate": 0.081301004690231,
+        "testdata_min": 0.0,
+        "testdata_max": 1.0,
+        "testdata_frac_exact_half": 0.0,
+        "testdata_frac_strictly_between_0_1": 0.4371914751030524,
+        "testdata_frac_between_0.4_0.6": 0.02068096755430797,
+        "testdata_round_equals_threshold_gt_0.5": 1,
+        "testdata_binarized_one_rate": 0.08049228055534481
+    },
+    "duplicates": {
+        "train_rows": 23845,
+        "train_unique": 23839,
+        "train_within_duplicate_rows": 6,
+        "valid_rows": 500,
+        "valid_unique": 500,
+        "valid_within_duplicate_rows": 0,
+        "test_rows": 8070,
+        "test_unique": 8070,
+        "test_within_duplicate_rows": 0,
+        "train_rows_found_in_valid": 500,
+        "valid_rows_found_in_train": 500,
+        "train_rows_found_in_test": 3,
+        "test_rows_found_in_train": 3,
+        "valid_rows_found_in_test": 0,
+        "test_rows_found_in_valid": 0,
+        "valid_equals_train_first_500": 1
+    },
+    "alphabets": {
+        "n_train": 50,
+        "n_valid": 4,
+        "n_test": 50,
+        "valid_alphabet_ids": [
+            0,
+            1,
+            2,
+            3
+        ],
+        "unused_alphabet_ids": [
+            47,
+            48,
+            49
+        ],
+        "test_sorted_by_alphabet": true
+    },
+    "official_h5": {
+        "available": true,
+        "path": "datasets/ex005_binary_omniglot_figure3/official_h5/omniglot.hdf5",
+        "train_shape": [
+            23845,
+            784
+        ],
+        "train_equal": true,
+        "train_sha256_official": "3619ac15cfe136f4fa3218da50c690d3065bbc16a4b89bf344ae652640f1c6cf",
+        "valid_shape": [
+            500,
+            784
+        ],
+        "valid_equal": true,
+        "valid_sha256_official": "294c4c7d331a1b11896401873aeaca69c83e1ca6122a43ec840102f160fbcaec",
+        "test_shape": [
+            8070,
+            784
+        ],
+        "test_equal": true,
+        "test_sha256_official": "fddc95420205d624b641aabd7f0ad28b8dafc34a1909dcd27c79b4acbe0afcf6"
+    },
+    "cache": {
+        "path": "datasets/ex005_binary_omniglot_figure3/binarized/omniglot_official_split.npz",
+        "consistent_with_raw": true
+    },
+    "sha256_binarized_uint8": {
+        "train": "3619ac15cfe136f4fa3218da50c690d3065bbc16a4b89bf344ae652640f1c6cf",
+        "valid": "294c4c7d331a1b11896401873aeaca69c83e1ca6122a43ec840102f160fbcaec",
+        "test": "fddc95420205d624b641aabd7f0ad28b8dafc34a1909dcd27c79b4acbe0afcf6"
+    },
+    "orientation": "chardata.mat は列優先で保存されている．公式の C 順序 reshape は文字を転置した画像になる．全結合モデルには画素の固定置換であるため学習と評価は公式の並びで行い，図だけ転置して表示する．"
+}

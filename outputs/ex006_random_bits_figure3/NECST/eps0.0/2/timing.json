@@ -1,0 +1,21 @@
+{
+    "train_sec_total": 115.81656157807447,
+    "n_epochs": 200,
+    "sec_per_epoch_mean": 0.5790828078903724,
+    "epoch_sec_mean_recorded": 0.5742154272343032,
+    "test_eval_sec": 0.3862121340353042,
+    "best_epoch": 40,
+    "best_val_mean_bce": 0.5568928480148315,
+    "n_resumes": 0,
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "peak_vram_allocated_bytes_train": 79956992,
+    "peak_vram_allocated_bytes": 79956992,
+    "peak_vram_reserved_bytes": 83886080,
+    "process_peak_rss_bytes": 1161428992,
+    "hostname": "DESKTOP-TGURPOT",
+    "pid": 2903230,
+    "finished_at": "2026-10-19T16:47:19",
+    "torch": "2.5.1+cu124",
+    "cuda": "12.4"
+}

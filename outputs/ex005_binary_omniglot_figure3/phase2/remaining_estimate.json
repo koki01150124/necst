@@ -1,0 +1,12 @@
+{
+    "per_model_sec": {
+        "NECST": 901.0498232832178,
+        "VAE_LDPC": 980.8240977439564
+    },
+    "remaining_models": {
+        "NECST": 17,
+        "VAE_LDPC": 17
+    },
+    "remaining_sec_estimate": 31991.85665746196,
+    "remaining_hours_estimate": 8.88662684929499
+}

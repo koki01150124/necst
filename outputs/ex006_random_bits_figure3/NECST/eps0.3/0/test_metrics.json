@@ -1,0 +1,16 @@
+{
+    "loss": 68.18350753784179,
+    "theta_loss": 68.49501190185546,
+    "phi_loss": 52.80176620483398,
+    "hamming_rate": 0.4317499816417694,
+    "mean_bce": 0.678175276517868,
+    "bce_sum": 67.8175277709961,
+    "prob_mse": 0.24263564497232437,
+    "hard_l2_sum": 43.17499923706055,
+    "eval_seed": 1000,
+    "figure_hamming_rate": 0.4317499816417694,
+    "figure_metric": "hamming_rate",
+    "checkpoint": "best_val_mean_bce",
+    "channel_path": "collapsed_bsc",
+    "n_test": 1000
+}

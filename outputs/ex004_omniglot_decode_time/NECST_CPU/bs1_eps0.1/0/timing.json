@@ -1,0 +1,84 @@
+{
+  "phase": 2,
+  "method": "NECST_CPU",
+  "eps": 0.1,
+  "batch_size": 1,
+  "n_bits": 200,
+  "n_runs": 10,
+  "n_blocks_per_run": 10000,
+  "n_calls_per_run": 10000,
+  "necst_warmup_calls": 100,
+  "ldpc_warmup_blocks": 1000,
+  "bp_iterations": 50,
+  "weights": "untrained_glorot",
+  "runs": [
+    {
+      "total_ns": 333607568,
+      "first_call_ns": 348132,
+      "threads": 14,
+      "run": 1
+    },
+    {
+      "total_ns": 388262996,
+      "first_call_ns": 350085,
+      "threads": 14,
+      "run": 2
+    },
+    {
+      "total_ns": 365174363,
+      "first_call_ns": 314041,
+      "threads": 14,
+      "run": 3
+    },
+    {
+      "total_ns": 413481537,
+      "first_call_ns": 266311,
+      "threads": 14,
+      "run": 4
+    },
+    {
+      "total_ns": 363977536,
+      "first_call_ns": 391015,
+      "threads": 14,
+      "run": 5
+    },
+    {
+      "total_ns": 377110211,
+      "first_call_ns": 330951,
+      "threads": 14,
+      "run": 6
+    },
+    {
+      "total_ns": 430216802,
+      "first_call_ns": 334706,
+      "threads": 14,
+      "run": 7
+    },
+    {
+      "total_ns": 382696212,
+      "first_call_ns": 341496,
+      "threads": 14,
+      "run": 8
+    },
+    {
+      "total_ns": 405847470,
+      "first_call_ns": 337880,
+      "threads": 14,
+      "run": 9
+    },
+    {
+      "total_ns": 379308939,
+      "first_call_ns": 285425,
+      "threads": 14,
+      "run": 10
+    }
+  ],
+  "total_mean_s": 0.3839683634,
+  "total_std_s": 0.027621458782424876,
+  "per_block_mean_s": 3.8396836340000004e-05,
+  "per_block_std_s": 2.7621458782424877e-06,
+  "per_call_mean_s": 3.8396836340000004e-05,
+  "per_call_std_s": 2.7621458782424877e-06,
+  "per_block_median_s": 3.810025755000001e-05,
+  "cv": 0.07193680890227447
+}

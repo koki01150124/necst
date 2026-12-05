@@ -1,0 +1,14 @@
+{
+    "dataset": "cifar10",
+    "noise": 0.0,
+    "lr": 0.001,
+    "n_bits": 500,
+    "vimco_samples": 5,
+    "reg_param": 0.001,
+    "bn_mode": "frozen",
+    "epochs": 500,
+    "batch_size": 100,
+    "seed": 0,
+    "channel": "bsc",
+    "figure": "Figure2_WebP_ideal_channel"
+}

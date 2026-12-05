@@ -1,0 +1,9 @@
+eps,n_trials,max_iterations,early_stop,encoded_syndrome_ok_rate,check_satisfied_rate,tool_valid_rate,valid_flag_matches_syndrome,codeword_block_error_rate,info_bit_error_rate,info_block_error_rate,channel_bit_error_rate,mean_iterations,mean_iterations_when_valid,mean_iterations_when_invalid,n_invalid,info_bit_error_rate_when_valid,info_bit_error_rate_when_invalid,invalid_blocks_still_extracted
+0.0,2000,50,True,1.0,1.0,1.0,True,0.0,0.0,0.0,0.0,0.0,0.0,,0,0.0,,True
+0.01,2000,50,True,1.0,1.0,1.0,True,0.0005,1e-05,0.0005,0.010345,0.7815,0.7815,,0,1e-05,,True
+0.05,2000,50,True,1.0,0.899,0.899,True,0.107,0.00988,0.1065,0.050725,8.4465,3.778086763070078,50.0,202,0.0002335928809788654,0.09574257425742574,True
+0.1,2000,50,True,1.0,0.2785,0.2785,True,0.7315,0.08048,0.7275,0.1011,38.249,7.806104129263914,50.0,1443,0.0025134649910233393,0.11057519057519058,True
+0.2,2000,50,True,1.0,0.0,0.0,True,1.0,0.20313,1.0,0.20193,50.0,,50.0,2000,,0.20313,True
+0.3,2000,50,True,1.0,0.0,0.0,True,1.0,0.30255,1.0,0.30193,50.0,,50.0,2000,,0.30255,True
+0.4,2000,50,True,1.0,0.0,0.0,True,1.0,0.40141,1.0,0.402635,50.0,,50.0,2000,,0.40141,True
+0.5,2000,50,True,1.0,0.0,0.0,True,1.0,0.50025,1.0,0.50282,50.0,,50.0,2000,,0.50025,True

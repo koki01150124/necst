@@ -1,0 +1,18 @@
+{
+    "n_models_completed": 36,
+    "train_sec_sum": 32943.51817649184,
+    "test_eval_sec_sum": 102.35122043802403,
+    "train_plus_eval_sec_sum": 33045.86939692986,
+    "sec_per_epoch_mean_by_method": {
+        "NECST": 1.7882051030044286,
+        "VAE_LDPC": 1.872185805494664
+    },
+    "test_eval_sec_mean_by_method": {
+        "NECST": 1.1365499607442568,
+        "VAE_LDPC": 4.5496289524793
+    },
+    "peak_vram_allocated_bytes_max": 143421952,
+    "peak_vram_reserved_bytes_max": 211812352,
+    "process_peak_rss_bytes_max": 1758445568,
+    "n_resumes_total": 0
+}

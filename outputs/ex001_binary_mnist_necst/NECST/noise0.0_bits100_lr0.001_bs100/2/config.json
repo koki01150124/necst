@@ -1,0 +1,19 @@
+{
+    "noise": 0.0,
+    "lr": 0.001,
+    "n_bits": 100,
+    "vimco_samples": 5,
+    "reg_param": 0.0001,
+    "enc_hidden": [
+        500
+    ],
+    "dec_hidden": [
+        500,
+        500
+    ],
+    "epochs": 200,
+    "batch_size": 100,
+    "seed": 2,
+    "channel": "bsc",
+    "dataset": "BinaryMNIST"
+}

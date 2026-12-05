@@ -1,0 +1,73 @@
+{
+  "phase": 1,
+  "method": "NECST_GPU_TRANSFER",
+  "eps": 0.5,
+  "batch_size": 1,
+  "n_bits": 100,
+  "n_runs": 10,
+  "n_blocks_per_run": 2000,
+  "n_calls_per_run": 2000,
+  "necst_warmup_calls": 100,
+  "ldpc_warmup_blocks": 1000,
+  "bp_iterations": 50,
+  "weights": "trained_ex003",
+  "runs": [
+    {
+      "total_ns": 360685767,
+      "first_call_ns": 264713,
+      "run": 1
+    },
+    {
+      "total_ns": 340880485,
+      "first_call_ns": 254112,
+      "run": 2
+    },
+    {
+      "total_ns": 359019484,
+      "first_call_ns": 281076,
+      "run": 3
+    },
+    {
+      "total_ns": 354165177,
+      "first_call_ns": 463502,
+      "run": 4
+    },
+    {
+      "total_ns": 409835051,
+      "first_call_ns": 287997,
+      "run": 5
+    },
+    {
+      "total_ns": 468579483,
+      "first_call_ns": 346049,
+      "run": 6
+    },
+    {
+      "total_ns": 470213128,
+      "first_call_ns": 548124,
+      "run": 7
+    },
+    {
+      "total_ns": 471484387,
+      "first_call_ns": 310779,
+      "run": 8
+    },
+    {
+      "total_ns": 465536333,
+      "first_call_ns": 395831,
+      "run": 9
+    },
+    {
+      "total_ns": 456582171,
+      "first_call_ns": 366859,
+      "run": 10
+    }
+  ],
+  "total_mean_s": 0.41569814660000004,
+  "total_std_s": 0.056463330536749796,
+  "per_block_mean_s": 0.00020784907330000002,
+  "per_block_std_s": 2.82316652683749e-05,
+  "per_call_mean_s": 0.00020784907330000002,
+  "per_call_std_s": 2.82316652683749e-05,
+  "cv": 0.13582771777686292
+}

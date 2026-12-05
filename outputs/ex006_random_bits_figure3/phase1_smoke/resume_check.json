@@ -1,0 +1,20 @@
+{
+    "NECST": {
+        "max_abs_weight_diff": 0.0,
+        "adam_exp_avg_equal": true,
+        "log_equal": true,
+        "test_reference": 0.42467997074127195,
+        "test_resumed": 0.42467997074127195,
+        "test_equal": true,
+        "n_resumes": 1
+    },
+    "VAE_LDPC": {
+        "max_abs_weight_diff": 0.0,
+        "adam_exp_avg_equal": true,
+        "log_equal": true,
+        "test_reference": 0.49632999300956726,
+        "test_resumed": 0.49632999300956726,
+        "test_equal": true,
+        "n_resumes": 1
+    }
+}

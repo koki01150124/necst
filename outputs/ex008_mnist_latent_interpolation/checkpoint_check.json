@@ -1,0 +1,64 @@
+{
+  "run_dir": "outputs/ex003_binary_mnist_figure3/NECST/eps0.1/0",
+  "checkpoint": "best_model.pth（検証 BCE 最小の epoch）",
+  "best_model_sha256": "9594512e979701220cff41292f1d84477c0090e0106e187126a45954324cf09c",
+  "config": {
+    "method": "NECST",
+    "objective": "necst",
+    "noise": 0.1,
+    "n_bits": 100,
+    "transmitted_bits": 100,
+    "lr": 0.001,
+    "vimco_samples": 5,
+    "reg_param": 0.001,
+    "l2": "encoder kernel only, scale * 1/2 * sum(W^2)",
+    "epochs": 200,
+    "batch_size": 100,
+    "seed": 0,
+    "channel": "bsc",
+    "activation": "leaky_relu_0.2",
+    "decoder": "bernoulli_logits",
+    "batch_norm": false
+  },
+  "n_logged_epochs": 200,
+  "completed": true,
+  "best_epoch_by_val_bce": 200,
+  "test_hamming_rate_ex003": 0.05071989580988884,
+  "encoder_layers": [
+    [
+      500,
+      784
+    ],
+    [
+      100,
+      500
+    ]
+  ],
+  "decoder_layers": [
+    [
+      500,
+      100
+    ],
+    [
+      500,
+      500
+    ],
+    [
+      784,
+      500
+    ]
+  ],
+  "latent_shape": [
+    4,
+    100
+  ],
+  "latent_binary": true,
+  "encoder_prob_shape": [
+    4,
+    100
+  ],
+  "decoded_shape": [
+    4,
+    784
+  ]
+}

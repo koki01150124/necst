@@ -1,0 +1,5 @@
+[2026-10-16 01:46:46] watch_exclude_eps05 started (will not stop ε≤0.4 jobs)
+[2026-10-16 08:18:53] detected ε=0.5 artifacts; will restart without 0.5
+[2026-10-16 08:18:53] stopping train.py (preserving outputs/)
+[2026-10-16 08:18:56] relaunching: cifar10 seeds 0 1 2 noises 0.0 0.1 0.2 0.3 0.4 workers 2
+[2026-10-16 08:18:56] relaunch pid=2643311

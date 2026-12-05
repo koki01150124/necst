@@ -1,0 +1,31 @@
+{
+    "dataset": "binary_omniglot (official convert_omniglot_h5.py split)",
+    "n_train": 23845,
+    "n_valid": 500,
+    "n_test": 8070,
+    "valid_overlaps_train_first_500": true,
+    "method": "VAE_LDPC",
+    "objective": "vae",
+    "noise": 0.5,
+    "n_bits": 100,
+    "transmitted_bits": 200,
+    "lr": 0.001,
+    "optimizer": "Adam (encoder と decoder で別インスタンス)",
+    "vimco_samples": 5,
+    "reg_param": 0.001,
+    "l2": "encoder kernel only, scale * 1/2 * sum(W^2)",
+    "epochs": 500,
+    "batch_size": 100,
+    "seed": 0,
+    "channel": "bsc",
+    "activation": "leaky_relu_0.2",
+    "decoder": "bernoulli_logits",
+    "batch_norm": false,
+    "checkpoint_selection": "min validation mean BCE (500 images)",
+    "ldpc": {
+        "code": "datasets/ex004_omniglot_decode_time/ldpc/n200_m100_s1",
+        "decoder": "prprp",
+        "max_iterations": 50,
+        "early_stop": true
+    }
+}

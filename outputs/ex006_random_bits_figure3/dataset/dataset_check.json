@@ -1,0 +1,98 @@
+{
+    "data_seed": 1234,
+    "official_script": "third_party/necst_official/data_setup/gen_random_bits.py",
+    "official_dir": "datasets/ex006_random_bits_figure3/official",
+    "data_dir": "datasets/ex006_random_bits_figure3/random",
+    "splits": {
+        "train": {
+            "shape": [
+                5000,
+                100
+            ],
+            "expected_rows": 5000,
+            "values": [
+                0.0,
+                1.0
+            ],
+            "dtype_npy": "int64",
+            "dtype_train": "float32",
+            "one_rate": 0.50040602684021,
+            "one_rate_per_position_min": 0.47999998927116394,
+            "one_rate_per_position_max": 0.5189999938011169,
+            "equal_official": true,
+            "equal_official_dtype": true,
+            "equal_record_roundtrip": true,
+            "sha256_npy_file": "7e8058ac511bee5f021c09aaf8c0d0e386be93356e3b4204b9faf8b301d41fb8",
+            "sha256_official_npy_file": "7e8058ac511bee5f021c09aaf8c0d0e386be93356e3b4204b9faf8b301d41fb8",
+            "sha256_float32": "cb3ffdad231d9bfab0373aa2f6556ea849a4f95f4e76c2b8f426e89db5bc68b1"
+        },
+        "valid": {
+            "shape": [
+                1000,
+                100
+            ],
+            "expected_rows": 1000,
+            "values": [
+                0.0,
+                1.0
+            ],
+            "dtype_npy": "int64",
+            "dtype_train": "float32",
+            "one_rate": 0.5011100172996521,
+            "one_rate_per_position_min": 0.4650000035762787,
+            "one_rate_per_position_max": 0.5460000038146973,
+            "equal_official": true,
+            "equal_official_dtype": true,
+            "equal_record_roundtrip": true,
+            "sha256_npy_file": "cc617a1487480d51d61130cd867760a1b67f63dfabbb5e09184e7af819e87e91",
+            "sha256_official_npy_file": "cc617a1487480d51d61130cd867760a1b67f63dfabbb5e09184e7af819e87e91",
+            "sha256_float32": "afade4ac7393a317e4c844d894bcc0450068c696787c8aa6b4dfdbd5b6634ffa"
+        },
+        "test": {
+            "shape": [
+                1000,
+                100
+            ],
+            "expected_rows": 1000,
+            "values": [
+                0.0,
+                1.0
+            ],
+            "dtype_npy": "int64",
+            "dtype_train": "float32",
+            "one_rate": 0.5027099847793579,
+            "one_rate_per_position_min": 0.4580000042915344,
+            "one_rate_per_position_max": 0.5580000281333923,
+            "equal_official": true,
+            "equal_official_dtype": true,
+            "equal_record_roundtrip": true,
+            "sha256_npy_file": "65181458e232f184b6d49cb8e9b052176f8be24af535b329902a2d7927d0ab44",
+            "sha256_official_npy_file": "65181458e232f184b6d49cb8e9b052176f8be24af535b329902a2d7927d0ab44",
+            "sha256_float32": "7b74d10851e0aa4e4e5677f5ad7c1c81533e1efa0e944de588e4ee892dccf9ec"
+        }
+    },
+    "duplicates": {
+        "within_train": 0,
+        "within_valid": 0,
+        "within_test": 0,
+        "train_valid": 0,
+        "train_test": 0,
+        "valid_test": 0
+    },
+    "n_unique_patterns_total": 7000,
+    "loader_content_sha256_by_training_seed": {
+        "0": {
+            "train": "2c480a8e057563ce4ccda3dae0843e229c0ba6b4291358a00a5eed96ef315872",
+            "valid": "c5be5c13315c2773ffe0cb0bf4c978986ba30adddc42ac1e261ecf5511036f29"
+        },
+        "1": {
+            "train": "2c480a8e057563ce4ccda3dae0843e229c0ba6b4291358a00a5eed96ef315872",
+            "valid": "c5be5c13315c2773ffe0cb0bf4c978986ba30adddc42ac1e261ecf5511036f29"
+        },
+        "2": {
+            "train": "2c480a8e057563ce4ccda3dae0843e229c0ba6b4291358a00a5eed96ef315872",
+            "valid": "c5be5c13315c2773ffe0cb0bf4c978986ba30adddc42ac1e261ecf5511036f29"
+        }
+    },
+    "data_unchanged_across_training_seeds": true
+}

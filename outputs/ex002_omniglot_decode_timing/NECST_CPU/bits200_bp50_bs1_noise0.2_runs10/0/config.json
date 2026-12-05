@@ -1,0 +1,13 @@
+{
+  "method": "NECST_CPU",
+  "n_bits": 200,
+  "n_checks": 100,
+  "bp_iterations": 50,
+  "bsc_noise": 0.2,
+  "batch_size": 1,
+  "n_runs": 10,
+  "n_warmup": 20,
+  "seed": 0,
+  "dataset_setting": "omniglot_200bit_architecture",
+  "paper_ref": "Choi et al. ICML 2019 Figure 3 (Right)"
+}

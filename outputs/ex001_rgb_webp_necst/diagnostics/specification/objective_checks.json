@@ -1,0 +1,56 @@
+{
+  "vimco_formula": {
+    "weight_sum_max_abs_error": 2.384185791015625e-07,
+    "leave_one_out_max_abs_error": 0.0,
+    "decoder_grad_at_0": -5.997042655944824,
+    "decoder_finite_difference": -6.0367584228515625,
+    "decoder_grad_abs_error": 0.03971576690673828,
+    "official_weights_at_0": [
+      0.00012334897473920137,
+      0.00012334897473920137,
+      0.00012334897473920137,
+      0.00012334897473920137,
+      0.9995070695877075
+    ],
+    "paper_weights_if_logp_equals_minus_sse": [
+      0.2499922811985016,
+      0.2499922811985016,
+      0.2499922811985016,
+      0.2499922811985016,
+      3.085150819970295e-05
+    ]
+  },
+  "gradient_directions": {
+    "decoder_grad_minimize_official": -5.997042655944824,
+    "decoder_step_if_minimize_official": 5.997042655944824,
+    "decoder_grad_of_logmeanexp_minus_sse": 0.0001851090491982177,
+    "decoder_step_if_maximize_that_bound": 0.0001851090491982177,
+    "encoder_grad_minimize_official": 1.6481088399887085,
+    "encoder_step_if_minimize_official": -1.6481088399887085,
+    "encoder_grad_vimco_of_minus_sse": -0.49369508028030396,
+    "encoder_step_if_maximize_minus_sse_bound": -0.49369508028030396,
+    "encoder_finite_difference_error": 0.004131913185119629,
+    "objectives_are_negatives": false,
+    "official_objective_at_theta0": 8.995563507080078,
+    "minus_logmeanexp_minus_sse_at_theta0": 0.22311270236968994
+  },
+  "batch_norm": {
+    "pytorch_momentum": 0.1,
+    "pytorch_eps": 1e-05,
+    "running_mean_after_two_train_batches": 0.4000000059604645,
+    "running_mean_changed": true,
+    "train_batch_output_means": [
+      0.0,
+      0.0
+    ],
+    "eval_output_mean": 3.9999752044677734,
+    "official_frozen_affine_output_mean": 3.9980015754699707,
+    "train_outputs_depend_on_batch": true
+  },
+  "l2": {
+    "kernel_sum_of_squares": 14.0,
+    "official_form_scale_0.001": 0.007,
+    "official_flag_default_scale_0.0001": 0.0007,
+    "current_all_encoder_tensors_coeff_0.001": 0.016030000090599062
+  }
+}

@@ -1,0 +1,16 @@
+noise,seed,n_images,eval_seed,mean_l2_sum,image_l2_std_ddof1,checkpoint
+0.0,0,10000,0,39.0142232758522,17.831667890355654,/home/user/workspace/necst/outputs/ex001_rgb_webp_necst/cifar10/noise0.0_bits500_lr0.001_bs100/0/best_model.pth
+0.0,1,10000,1,38.229745818901065,17.389751993872608,/home/user/workspace/necst/outputs/ex001_rgb_webp_necst/cifar10/noise0.0_bits500_lr0.001_bs100/1/best_model.pth
+0.0,2,10000,2,38.112715736007694,17.659999121838666,/home/user/workspace/necst/outputs/ex001_rgb_webp_necst/cifar10/noise0.0_bits500_lr0.001_bs100/2/best_model.pth
+0.1,0,10000,0,47.12740824999809,21.685420143870935,/home/user/workspace/necst/outputs/ex001_rgb_webp_necst/cifar10/noise0.1_bits500_lr0.001_bs100/0/best_model.pth
+0.1,1,10000,1,46.43207185778618,21.394226198702142,/home/user/workspace/necst/outputs/ex001_rgb_webp_necst/cifar10/noise0.1_bits500_lr0.001_bs100/1/best_model.pth
+0.1,2,10000,2,46.33040285949707,21.480840315989532,/home/user/workspace/necst/outputs/ex001_rgb_webp_necst/cifar10/noise0.1_bits500_lr0.001_bs100/2/best_model.pth
+0.2,0,10000,0,56.805269636011126,26.308923384083624,/home/user/workspace/necst/outputs/ex001_rgb_webp_necst/cifar10/noise0.2_bits500_lr0.001_bs100/0/best_model.pth
+0.2,1,10000,1,56.92590811805725,26.487305175873615,/home/user/workspace/necst/outputs/ex001_rgb_webp_necst/cifar10/noise0.2_bits500_lr0.001_bs100/1/best_model.pth
+0.2,2,10000,2,56.746726677703855,25.99989372743106,/home/user/workspace/necst/outputs/ex001_rgb_webp_necst/cifar10/noise0.2_bits500_lr0.001_bs100/2/best_model.pth
+0.3,0,10000,0,74.83555702590942,35.19864789154145,/home/user/workspace/necst/outputs/ex001_rgb_webp_necst/cifar10/noise0.3_bits500_lr0.001_bs100/0/best_model.pth
+0.3,1,10000,1,74.53749433908463,35.134478212691135,/home/user/workspace/necst/outputs/ex001_rgb_webp_necst/cifar10/noise0.3_bits500_lr0.001_bs100/1/best_model.pth
+0.3,2,10000,2,74.66019462356567,35.4048338971315,/home/user/workspace/necst/outputs/ex001_rgb_webp_necst/cifar10/noise0.3_bits500_lr0.001_bs100/2/best_model.pth
+0.4,0,10000,0,113.0735872540474,55.26803308717851,/home/user/workspace/necst/outputs/ex001_rgb_webp_necst/cifar10/noise0.4_bits500_lr0.001_bs100/0/best_model.pth
+0.4,1,10000,1,112.88679358291625,54.67802174709148,/home/user/workspace/necst/outputs/ex001_rgb_webp_necst/cifar10/noise0.4_bits500_lr0.001_bs100/1/best_model.pth
+0.4,2,10000,2,112.90510653314591,55.33146344981602,/home/user/workspace/necst/outputs/ex001_rgb_webp_necst/cifar10/noise0.4_bits500_lr0.001_bs100/2/best_model.pth

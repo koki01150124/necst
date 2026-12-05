@@ -1,0 +1,14 @@
+item,paper,reproduction,reason
+データ,Static binarized Omniglot（A.2）,Omniglot の画像は使わない．受信語は一様な情報 100 bit を LDPC で符号化し BSC を通した 200 bit,復号時間は入力の値にほぼ依存しないため
+送信長,200 bit（Figure 3 左の表，A.2）,200 bit,論文と同じ
+NECST デコーダ,"MNIST と同じ構造（A.2），公式 dec_arch=500,500",200→500→500→784，バイアスなし，Leaky ReLU 0.2,公式 necst.py の decoder と use_bias=False
+NECST の重み,500 epoch 学習済み,未学習の Glorot 一様（未学習モデルによるアーキテクチャの速度測定）,Phase 1 で学習済みと未学習の時間差が数 % 以内
+LDPC 符号,rate 1/2，列重み 3，4-cycle なし（B.2）,make-ldpc n=200，検査 100，evenboth 3 no4cycle，seed 1，make-gen dense,ex003 と同じ方針で符号長だけ 200
+LDPC 反復,50 iterations（Figure 3 の説明，§5.4）,主結果は最大 50 回の早期停止．固定 50 回も測る,論文図の ε = 0 が他より 1 桁以上小さく，早期停止と整合する
+LDPC 実装,Neal の C 実装（B.2）,Neal の dec.c などをリンクした計測プログラム．プロセス起動と入出力を除く,decode と同じ復号結果を確認
+繰り返し,10 runs の平均（§5.4）,10 回．平均と標本標準偏差,論文と同じ
+1 回の処理量,記載なし,"1 回あたり 10,000 ブロック",タイマー分解能と起動時間の影響を避ける
+batch size,バッチあり・なしの双方に言及．主図の値は記載なし,1 と 100．主図は 100 ブロックを 1 回で復号する時間,論文図の LDPC の値が 100 ブロック分の時間と同じ桁
+縦軸の単位,Time (s)．何ブロック分かの記載なし,batch 100 は 100 ブロック，batch 1 は 1 ブロックの時間,仮定
+ハードウェア,記載なし,Intel Core i7-14700KF，RTX 3090，WSL2,絶対時間は比較しない
+ライブラリ,TensorFlow（公式コード）,PyTorch 2.5.1，CUDA 12.4，eager，float32,実行方式が異なる

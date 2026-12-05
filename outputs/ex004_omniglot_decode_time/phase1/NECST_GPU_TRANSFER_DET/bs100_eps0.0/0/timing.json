@@ -1,0 +1,74 @@
+{
+  "phase": 1,
+  "method": "NECST_GPU_TRANSFER_DET",
+  "eps": 0.0,
+  "batch_size": 100,
+  "n_bits": 100,
+  "n_runs": 10,
+  "n_blocks_per_run": 2000,
+  "n_calls_per_run": 20,
+  "necst_warmup_calls": 100,
+  "ldpc_warmup_blocks": 1000,
+  "bp_iterations": 50,
+  "weights": "trained_ex003",
+  "runs": [
+    {
+      "total_ns": 14366916,
+      "first_call_ns": 722504,
+      "run": 1
+    },
+    {
+      "total_ns": 15798003,
+      "first_call_ns": 641618,
+      "run": 2
+    },
+    {
+      "total_ns": 13885024,
+      "first_call_ns": 599002,
+      "run": 3
+    },
+    {
+      "total_ns": 9606038,
+      "first_call_ns": 664462,
+      "run": 4
+    },
+    {
+      "total_ns": 12489271,
+      "first_call_ns": 584154,
+      "run": 5
+    },
+    {
+      "total_ns": 9538941,
+      "first_call_ns": 660860,
+      "run": 6
+    },
+    {
+      "total_ns": 14067270,
+      "first_call_ns": 562895,
+      "run": 7
+    },
+    {
+      "total_ns": 14071436,
+      "first_call_ns": 575864,
+      "run": 8
+    },
+    {
+      "total_ns": 11208916,
+      "first_call_ns": 573035,
+      "run": 9
+    },
+    {
+      "total_ns": 10780079,
+      "first_call_ns": 542929,
+      "run": 10
+    }
+  ],
+  "total_mean_s": 0.012581189400000001,
+  "total_std_s": 0.0021834821196015323,
+  "per_block_mean_s": 6.290594700000001e-06,
+  "per_block_std_s": 1.0917410598007661e-06,
+  "per_call_mean_s": 0.00062905947,
+  "per_call_std_s": 0.00010917410598007661,
+  "cv": 0.17355132731739434,
+  "runtime": "set_seed の CUBLAS_WORKSPACE_CONFIG=:4096:8 と決定論的アルゴリズムを有効にしたまま"
+}

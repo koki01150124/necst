@@ -1,0 +1,330 @@
+{
+    "n_models": 36,
+    "n_mismatch": 0,
+    "rows": [
+        {
+            "model_no": 1,
+            "method": "NECST",
+            "noise": 0.0,
+            "seed": 0,
+            "stored": 0.03469403424384499,
+            "reeval": 0.03469403424384499,
+            "equal": true
+        },
+        {
+            "model_no": 2,
+            "method": "NECST",
+            "noise": 0.0,
+            "seed": 1,
+            "stored": 0.03469845938093526,
+            "reeval": 0.03469845938093526,
+            "equal": true
+        },
+        {
+            "model_no": 3,
+            "method": "NECST",
+            "noise": 0.0,
+            "seed": 2,
+            "stored": 0.034789500081775504,
+            "reeval": 0.034789500081775504,
+            "equal": true
+        },
+        {
+            "model_no": 4,
+            "method": "NECST",
+            "noise": 0.1,
+            "seed": 0,
+            "stored": 0.04397491170174201,
+            "reeval": 0.04397491170174201,
+            "equal": true
+        },
+        {
+            "model_no": 5,
+            "method": "NECST",
+            "noise": 0.1,
+            "seed": 1,
+            "stored": 0.04416426229423381,
+            "reeval": 0.04416426229423381,
+            "equal": true
+        },
+        {
+            "model_no": 6,
+            "method": "NECST",
+            "noise": 0.1,
+            "seed": 2,
+            "stored": 0.0437414628583961,
+            "reeval": 0.0437414628583961,
+            "equal": true
+        },
+        {
+            "model_no": 7,
+            "method": "NECST",
+            "noise": 0.2,
+            "seed": 0,
+            "stored": 0.057716597448642076,
+            "reeval": 0.057716597448642076,
+            "equal": true
+        },
+        {
+            "model_no": 8,
+            "method": "NECST",
+            "noise": 0.2,
+            "seed": 1,
+            "stored": 0.05798671431054708,
+            "reeval": 0.05798671431054708,
+            "equal": true
+        },
+        {
+            "model_no": 9,
+            "method": "NECST",
+            "noise": 0.2,
+            "seed": 2,
+            "stored": 0.057295852258819925,
+            "reeval": 0.057295852258819925,
+            "equal": true
+        },
+        {
+            "model_no": 10,
+            "method": "NECST",
+            "noise": 0.3,
+            "seed": 0,
+            "stored": 0.0730118128751512,
+            "reeval": 0.0730118128751512,
+            "equal": true
+        },
+        {
+            "model_no": 11,
+            "method": "NECST",
+            "noise": 0.3,
+            "seed": 1,
+            "stored": 0.0729392655932401,
+            "reeval": 0.0729392655932401,
+            "equal": true
+        },
+        {
+            "model_no": 12,
+            "method": "NECST",
+            "noise": 0.3,
+            "seed": 2,
+            "stored": 0.07301497402632104,
+            "reeval": 0.07301497402632104,
+            "equal": true
+        },
+        {
+            "model_no": 13,
+            "method": "NECST",
+            "noise": 0.4,
+            "seed": 0,
+            "stored": 0.08049227615825305,
+            "reeval": 0.08049227615825305,
+            "equal": true
+        },
+        {
+            "model_no": 14,
+            "method": "NECST",
+            "noise": 0.4,
+            "seed": 1,
+            "stored": 0.08049227615825305,
+            "reeval": 0.08049227615825305,
+            "equal": true
+        },
+        {
+            "model_no": 15,
+            "method": "NECST",
+            "noise": 0.4,
+            "seed": 2,
+            "stored": 0.08049227615825305,
+            "reeval": 0.08049227615825305,
+            "equal": true
+        },
+        {
+            "model_no": 16,
+            "method": "NECST",
+            "noise": 0.5,
+            "seed": 0,
+            "stored": 0.08049227615825305,
+            "reeval": 0.08049227615825305,
+            "equal": true
+        },
+        {
+            "model_no": 17,
+            "method": "NECST",
+            "noise": 0.5,
+            "seed": 1,
+            "stored": 0.08049227615825305,
+            "reeval": 0.08049227615825305,
+            "equal": true
+        },
+        {
+            "model_no": 18,
+            "method": "NECST",
+            "noise": 0.5,
+            "seed": 2,
+            "stored": 0.08049227615825305,
+            "reeval": 0.08049227615825305,
+            "equal": true
+        },
+        {
+            "model_no": 19,
+            "method": "VAE_LDPC",
+            "noise": 0.0,
+            "seed": 0,
+            "stored": 0.04697133228182793,
+            "reeval": 0.04697133228182793,
+            "equal": true
+        },
+        {
+            "model_no": 20,
+            "method": "VAE_LDPC",
+            "noise": 0.0,
+            "seed": 1,
+            "stored": 0.047218695282936096,
+            "reeval": 0.047218695282936096,
+            "equal": true
+        },
+        {
+            "model_no": 21,
+            "method": "VAE_LDPC",
+            "noise": 0.0,
+            "seed": 2,
+            "stored": 0.0482809878885746,
+            "reeval": 0.0482809878885746,
+            "equal": true
+        },
+        {
+            "model_no": 22,
+            "method": "VAE_LDPC",
+            "noise": 0.1,
+            "seed": 0,
+            "stored": 0.052573464810848236,
+            "reeval": 0.052573464810848236,
+            "equal": true
+        },
+        {
+            "model_no": 23,
+            "method": "VAE_LDPC",
+            "noise": 0.1,
+            "seed": 1,
+            "stored": 0.052203770726919174,
+            "reeval": 0.052203770726919174,
+            "equal": true
+        },
+        {
+            "model_no": 24,
+            "method": "VAE_LDPC",
+            "noise": 0.1,
+            "seed": 2,
+            "stored": 0.05196020379662514,
+            "reeval": 0.05196020379662514,
+            "equal": true
+        },
+        {
+            "model_no": 25,
+            "method": "VAE_LDPC",
+            "noise": 0.2,
+            "seed": 0,
+            "stored": 0.06830791383981705,
+            "reeval": 0.06830791383981705,
+            "equal": true
+        },
+        {
+            "model_no": 26,
+            "method": "VAE_LDPC",
+            "noise": 0.2,
+            "seed": 1,
+            "stored": 0.06866434216499329,
+            "reeval": 0.06866434216499329,
+            "equal": true
+        },
+        {
+            "model_no": 27,
+            "method": "VAE_LDPC",
+            "noise": 0.2,
+            "seed": 2,
+            "stored": 0.06866812705993652,
+            "reeval": 0.06866812705993652,
+            "equal": true
+        },
+        {
+            "model_no": 28,
+            "method": "VAE_LDPC",
+            "noise": 0.3,
+            "seed": 0,
+            "stored": 0.07940738648176193,
+            "reeval": 0.07940738648176193,
+            "equal": true
+        },
+        {
+            "model_no": 29,
+            "method": "VAE_LDPC",
+            "noise": 0.3,
+            "seed": 1,
+            "stored": 0.07930560410022736,
+            "reeval": 0.07930560410022736,
+            "equal": true
+        },
+        {
+            "model_no": 30,
+            "method": "VAE_LDPC",
+            "noise": 0.3,
+            "seed": 2,
+            "stored": 0.07930970937013626,
+            "reeval": 0.07930970937013626,
+            "equal": true
+        },
+        {
+            "model_no": 31,
+            "method": "VAE_LDPC",
+            "noise": 0.4,
+            "seed": 0,
+            "stored": 0.0804922878742218,
+            "reeval": 0.0804922878742218,
+            "equal": true
+        },
+        {
+            "model_no": 32,
+            "method": "VAE_LDPC",
+            "noise": 0.4,
+            "seed": 1,
+            "stored": 0.0804922878742218,
+            "reeval": 0.0804922878742218,
+            "equal": true
+        },
+        {
+            "model_no": 33,
+            "method": "VAE_LDPC",
+            "noise": 0.4,
+            "seed": 2,
+            "stored": 0.0804922878742218,
+            "reeval": 0.0804922878742218,
+            "equal": true
+        },
+        {
+            "model_no": 34,
+            "method": "VAE_LDPC",
+            "noise": 0.5,
+            "seed": 0,
+            "stored": 0.0804922878742218,
+            "reeval": 0.0804922878742218,
+            "equal": true
+        },
+        {
+            "model_no": 35,
+            "method": "VAE_LDPC",
+            "noise": 0.5,
+            "seed": 1,
+            "stored": 0.0804922878742218,
+            "reeval": 0.0804922878742218,
+            "equal": true
+        },
+        {
+            "model_no": 36,
+            "method": "VAE_LDPC",
+            "noise": 0.5,
+            "seed": 2,
+            "stored": 0.0804922878742218,
+            "reeval": 0.0804922878742218,
+            "equal": true
+        }
+    ]
+}

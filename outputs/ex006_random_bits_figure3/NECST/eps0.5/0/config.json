@@ -1,0 +1,39 @@
+{
+    "dataset": "random_bits (official gen_random_bits.py, np.random.seed(1234))",
+    "data_seed": 1234,
+    "input_dim": 100,
+    "n_train": 5000,
+    "n_valid": 1000,
+    "n_test": 1000,
+    "data_sha256_float32": {
+        "train": "cb3ffdad231d9bfab0373aa2f6556ea849a4f95f4e76c2b8f426e89db5bc68b1",
+        "valid": "afade4ac7393a317e4c844d894bcc0450068c696787c8aa6b4dfdbd5b6634ffa",
+        "test": "7b74d10851e0aa4e4e5677f5ad7c1c81533e1efa0e944de588e4ee892dccf9ec"
+    },
+    "method": "NECST",
+    "objective": "necst",
+    "noise": 0.5,
+    "n_bits": 50,
+    "transmitted_bits": 50,
+    "lr": 0.001,
+    "optimizer": "Adam (encoder と decoder で別インスタンス)",
+    "vimco_samples": 5,
+    "reg_param": 0.001,
+    "l2": "encoder kernel only, scale * 1/2 * sum(W^2)",
+    "epochs": 200,
+    "batch_size": 100,
+    "seed": 0,
+    "eval_seeds": [
+        1000,
+        1001,
+        1002,
+        1003,
+        1004
+    ],
+    "channel": "bsc",
+    "activation": "leaky_relu_0.2",
+    "decoder": "bernoulli_logits",
+    "batch_norm": false,
+    "checkpoint_selection": "min validation mean BCE (1000 samples)",
+    "ldpc": null
+}

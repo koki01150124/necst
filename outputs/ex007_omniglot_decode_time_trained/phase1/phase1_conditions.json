@@ -1,0 +1,85 @@
+{
+  "phase": 1,
+  "runtime_after_configure": {
+    "deterministic_algorithms": false,
+    "cublas_workspace_config": null,
+    "cudnn_deterministic": true,
+    "cudnn_benchmark": false
+  },
+  "runtime_state": {
+    "deterministic_algorithms": false,
+    "cublas_workspace_config": null,
+    "torch_threads": 14
+  },
+  "environment": {
+    "platform": "Linux-6.18.40.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "python": "3.11.16",
+    "cpu": "Intel(R) Core(TM) i7-14700KF",
+    "logical_cpus": 28,
+    "torch": "2.5.1+cu124",
+    "numpy": "2.1.3",
+    "torch_default_threads": 14,
+    "torch_interop_threads": 14,
+    "mkldnn": true,
+    "torch_parallel_info": "ATen/Parallel:\n\tat::get_num_threads() : 14\n\tat::get_num_interop_threads() : 14\nOpenMP 201511 (a.k.a. OpenMP 4.5)\n\tomp_get_max_threads() : 14\nIntel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications\n\tmkl_get_max_threads() : 14\nIntel(R) MKL-DNN v3.5.3 (Git Hash 66f0cb9eb66affd2da3bf5f8d897376f04aae6af)\nstd::thread::hardware_concurrency() : 28\nEnvironment variables:\n\tOMP_NUM_THREADS : [not set]\n\tMKL_NUM_THREADS : [not set]\nATen parallel backend: OpenMP\n",
+    "execution": "PyTorch eager，float32，model.eval()，torch.inference_mode()，torch.compile なし",
+    "deterministic_algorithms": false,
+    "cudnn_benchmark": false,
+    "matmul_allow_tf32": false,
+    "cuda_available": true,
+    "compiler": "cc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "cuda_runtime": "12.4",
+    "cudnn": 90100,
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "nvidia_smi": "591.86, 24576 MiB"
+  },
+  "loadavg_at_start": [
+    6.03369140625,
+    4.6181640625,
+    4.22119140625
+  ],
+  "harness": {
+    "harness": "outputs/ex004_omniglot_decode_time/build/ldpc_time",
+    "harness_sha256": "b98c99485900c55e034ff4a26884fd4b1411bd065224cdf9448c9be3738bda48",
+    "source": "programs/ex004_omniglot_decode_time/ldpc_time.c",
+    "source_sha256": "5c1e6d5ce20823da740c62e651df52ebc1389a4c673ce833ce0cad62f8fdaa73",
+    "harness_newer_than_source": true
+  },
+  "code": {
+    "pchk": "/home/user/workspace/necst/datasets/ex004_omniglot_decode_time/ldpc/n200_m100_s1.pchk",
+    "gen": "/home/user/workspace/necst/datasets/ex004_omniglot_decode_time/ldpc/n200_m100_s1.gen",
+    "n_checks": "100",
+    "n_transmitted": "200",
+    "n_source": "100",
+    "seed": "1"
+  },
+  "code_structure": {
+    "shape": [
+      100,
+      200
+    ],
+    "gf2_rank": 100,
+    "column_weight_min": 3,
+    "column_weight_max": 3,
+    "row_weight_min": 4,
+    "row_weight_max": 7,
+    "row_weight_mean": 6.0,
+    "four_cycles": 0
+  },
+  "code_sha256": {
+    "pchk": "9524769590df531244e1b33756b7ac970f0bfd65eebf7db2ede4beb3d4aea85b",
+    "gen": "08b3b0bbecc22f961c0db6539c6202030050e6fab8955ecf7ad8f665132dbffd"
+  },
+  "n_runs": 2,
+  "n_blocks_per_run": 10000,
+  "batch_sizes": [
+    1,
+    100
+  ],
+  "cpu_threads": 14,
+  "ex004_default_threads": 14,
+  "necst_warmup_calls": 100,
+  "ldpc_warmup_blocks": 1000,
+  "bp_iterations": 50,
+  "measurement_order": "（デバイス，batch，ε）ごとに，測定番号 1〜10 の各回で全デコーダを続けて測る．順序は 未学習，seed 0，seed 1，seed 2 を測定番号ごとに 1 つずつ巡回させる"
+}

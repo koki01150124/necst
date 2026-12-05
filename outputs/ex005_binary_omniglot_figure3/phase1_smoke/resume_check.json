@@ -1,0 +1,22 @@
+{
+    "NECST": {
+        "max_abs_weight_diff": 0.0,
+        "adam_exp_avg_equal": true,
+        "log_equal": true,
+        "test_metric_key": "hamming_rate",
+        "test_reference": 0.07503634976059236,
+        "test_resumed": 0.07503634976059236,
+        "test_equal": true,
+        "n_resumes": 1
+    },
+    "VAE_LDPC": {
+        "max_abs_weight_diff": 0.0,
+        "adam_exp_avg_equal": true,
+        "log_equal": true,
+        "test_metric_key": "ldpc_hamming_rate",
+        "test_reference": 0.08049290627241135,
+        "test_resumed": 0.08049290627241135,
+        "test_equal": true,
+        "n_resumes": 1
+    }
+}

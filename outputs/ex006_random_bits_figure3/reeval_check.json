@@ -1,0 +1,366 @@
+{
+    "n_models": 36,
+    "n_mismatch": 0,
+    "rows": [
+        {
+            "model_no": 1,
+            "method": "NECST",
+            "noise": 0.0,
+            "seed": 0,
+            "stored": 0.28749998211860656,
+            "reeval": 0.28749998211860656,
+            "equal": true,
+            "mean_bce_equal": true
+        },
+        {
+            "model_no": 2,
+            "method": "NECST",
+            "noise": 0.0,
+            "seed": 1,
+            "stored": 0.28921998739242555,
+            "reeval": 0.28921998739242555,
+            "equal": true,
+            "mean_bce_equal": true
+        },
+        {
+            "model_no": 3,
+            "method": "NECST",
+            "noise": 0.0,
+            "seed": 2,
+            "stored": 0.28826999068260195,
+            "reeval": 0.28826999068260195,
+            "equal": true,
+            "mean_bce_equal": true
+        },
+        {
+            "model_no": 4,
+            "method": "NECST",
+            "noise": 0.1,
+            "seed": 0,
+            "stored": 0.34505999386310576,
+            "reeval": 0.34505999386310576,
+            "equal": true,
+            "mean_bce_equal": true
+        },
+        {
+            "model_no": 5,
+            "method": "NECST",
+            "noise": 0.1,
+            "seed": 1,
+            "stored": 0.34371998608112336,
+            "reeval": 0.34371998608112336,
+            "equal": true,
+            "mean_bce_equal": true
+        },
+        {
+            "model_no": 6,
+            "method": "NECST",
+            "noise": 0.1,
+            "seed": 2,
+            "stored": 0.3429199904203415,
+            "reeval": 0.3429199904203415,
+            "equal": true,
+            "mean_bce_equal": true
+        },
+        {
+            "model_no": 7,
+            "method": "NECST",
+            "noise": 0.2,
+            "seed": 0,
+            "stored": 0.39037998020648956,
+            "reeval": 0.39037998020648956,
+            "equal": true,
+            "mean_bce_equal": true
+        },
+        {
+            "model_no": 8,
+            "method": "NECST",
+            "noise": 0.2,
+            "seed": 1,
+            "stored": 0.39033997654914854,
+            "reeval": 0.39033997654914854,
+            "equal": true,
+            "mean_bce_equal": true
+        },
+        {
+            "model_no": 9,
+            "method": "NECST",
+            "noise": 0.2,
+            "seed": 2,
+            "stored": 0.38679997622966766,
+            "reeval": 0.38679997622966766,
+            "equal": true,
+            "mean_bce_equal": true
+        },
+        {
+            "model_no": 10,
+            "method": "NECST",
+            "noise": 0.3,
+            "seed": 0,
+            "stored": 0.4317499816417694,
+            "reeval": 0.4317499816417694,
+            "equal": true,
+            "mean_bce_equal": true
+        },
+        {
+            "model_no": 11,
+            "method": "NECST",
+            "noise": 0.3,
+            "seed": 1,
+            "stored": 0.4322799861431122,
+            "reeval": 0.4322799861431122,
+            "equal": true,
+            "mean_bce_equal": true
+        },
+        {
+            "model_no": 12,
+            "method": "NECST",
+            "noise": 0.3,
+            "seed": 2,
+            "stored": 0.4315399765968323,
+            "reeval": 0.4315399765968323,
+            "equal": true,
+            "mean_bce_equal": true
+        },
+        {
+            "model_no": 13,
+            "method": "NECST",
+            "noise": 0.4,
+            "seed": 0,
+            "stored": 0.47463998198509216,
+            "reeval": 0.47463998198509216,
+            "equal": true,
+            "mean_bce_equal": true
+        },
+        {
+            "model_no": 14,
+            "method": "NECST",
+            "noise": 0.4,
+            "seed": 1,
+            "stored": 0.494489973783493,
+            "reeval": 0.494489973783493,
+            "equal": true,
+            "mean_bce_equal": true
+        },
+        {
+            "model_no": 15,
+            "method": "NECST",
+            "noise": 0.4,
+            "seed": 2,
+            "stored": 0.4736499786376953,
+            "reeval": 0.4736499786376953,
+            "equal": true,
+            "mean_bce_equal": true
+        },
+        {
+            "model_no": 16,
+            "method": "NECST",
+            "noise": 0.5,
+            "seed": 0,
+            "stored": 0.5014999836683274,
+            "reeval": 0.5014999836683274,
+            "equal": true,
+            "mean_bce_equal": true
+        },
+        {
+            "model_no": 17,
+            "method": "NECST",
+            "noise": 0.5,
+            "seed": 1,
+            "stored": 0.4994999825954437,
+            "reeval": 0.4994999825954437,
+            "equal": true,
+            "mean_bce_equal": true
+        },
+        {
+            "model_no": 18,
+            "method": "NECST",
+            "noise": 0.5,
+            "seed": 2,
+            "stored": 0.4990799814462662,
+            "reeval": 0.4990799814462662,
+            "equal": true,
+            "mean_bce_equal": true
+        },
+        {
+            "model_no": 19,
+            "method": "VAE_LDPC",
+            "noise": 0.0,
+            "seed": 0,
+            "stored": 0.49737998843193054,
+            "reeval": 0.49737998843193054,
+            "equal": true,
+            "mean_bce_equal": true
+        },
+        {
+            "model_no": 20,
+            "method": "VAE_LDPC",
+            "noise": 0.0,
+            "seed": 1,
+            "stored": 0.4997499883174896,
+            "reeval": 0.4997499883174896,
+            "equal": true,
+            "mean_bce_equal": true
+        },
+        {
+            "model_no": 21,
+            "method": "VAE_LDPC",
+            "noise": 0.0,
+            "seed": 2,
+            "stored": 0.49560001492500305,
+            "reeval": 0.49560001492500305,
+            "equal": true,
+            "mean_bce_equal": true
+        },
+        {
+            "model_no": 22,
+            "method": "VAE_LDPC",
+            "noise": 0.1,
+            "seed": 0,
+            "stored": 0.49991998076438904,
+            "reeval": 0.49991998076438904,
+            "equal": true,
+            "mean_bce_equal": true
+        },
+        {
+            "model_no": 23,
+            "method": "VAE_LDPC",
+            "noise": 0.1,
+            "seed": 1,
+            "stored": 0.4974599778652191,
+            "reeval": 0.4974599778652191,
+            "equal": true,
+            "mean_bce_equal": true
+        },
+        {
+            "model_no": 24,
+            "method": "VAE_LDPC",
+            "noise": 0.1,
+            "seed": 2,
+            "stored": 0.4983699917793274,
+            "reeval": 0.4983699917793274,
+            "equal": true,
+            "mean_bce_equal": true
+        },
+        {
+            "model_no": 25,
+            "method": "VAE_LDPC",
+            "noise": 0.2,
+            "seed": 0,
+            "stored": 0.4987500011920929,
+            "reeval": 0.4987500011920929,
+            "equal": true,
+            "mean_bce_equal": true
+        },
+        {
+            "model_no": 26,
+            "method": "VAE_LDPC",
+            "noise": 0.2,
+            "seed": 1,
+            "stored": 0.4981499910354614,
+            "reeval": 0.4981499910354614,
+            "equal": true,
+            "mean_bce_equal": true
+        },
+        {
+            "model_no": 27,
+            "method": "VAE_LDPC",
+            "noise": 0.2,
+            "seed": 2,
+            "stored": 0.5000100135803223,
+            "reeval": 0.5000100135803223,
+            "equal": true,
+            "mean_bce_equal": true
+        },
+        {
+            "model_no": 28,
+            "method": "VAE_LDPC",
+            "noise": 0.3,
+            "seed": 0,
+            "stored": 0.4986400008201599,
+            "reeval": 0.4986400008201599,
+            "equal": true,
+            "mean_bce_equal": true
+        },
+        {
+            "model_no": 29,
+            "method": "VAE_LDPC",
+            "noise": 0.3,
+            "seed": 1,
+            "stored": 0.49858996272087097,
+            "reeval": 0.49858996272087097,
+            "equal": true,
+            "mean_bce_equal": true
+        },
+        {
+            "model_no": 30,
+            "method": "VAE_LDPC",
+            "noise": 0.3,
+            "seed": 2,
+            "stored": 0.49765998125076294,
+            "reeval": 0.49765998125076294,
+            "equal": true,
+            "mean_bce_equal": true
+        },
+        {
+            "model_no": 31,
+            "method": "VAE_LDPC",
+            "noise": 0.4,
+            "seed": 0,
+            "stored": 0.5006899833679199,
+            "reeval": 0.5006899833679199,
+            "equal": true,
+            "mean_bce_equal": true
+        },
+        {
+            "model_no": 32,
+            "method": "VAE_LDPC",
+            "noise": 0.4,
+            "seed": 1,
+            "stored": 0.4999200105667114,
+            "reeval": 0.4999200105667114,
+            "equal": true,
+            "mean_bce_equal": true
+        },
+        {
+            "model_no": 33,
+            "method": "VAE_LDPC",
+            "noise": 0.4,
+            "seed": 2,
+            "stored": 0.4984499514102936,
+            "reeval": 0.4984499514102936,
+            "equal": true,
+            "mean_bce_equal": true
+        },
+        {
+            "model_no": 34,
+            "method": "VAE_LDPC",
+            "noise": 0.5,
+            "seed": 0,
+            "stored": 0.49915000796318054,
+            "reeval": 0.49915000796318054,
+            "equal": true,
+            "mean_bce_equal": true
+        },
+        {
+            "model_no": 35,
+            "method": "VAE_LDPC",
+            "noise": 0.5,
+            "seed": 1,
+            "stored": 0.4993700087070465,
+            "reeval": 0.4993700087070465,
+            "equal": true,
+            "mean_bce_equal": true
+        },
+        {
+            "model_no": 36,
+            "method": "VAE_LDPC",
+            "noise": 0.5,
+            "seed": 2,
+            "stored": 0.4987500011920929,
+            "reeval": 0.4987500011920929,
+            "equal": true,
+            "mean_bce_equal": true
+        }
+    ]
+}

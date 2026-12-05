@@ -1,0 +1,73 @@
+{
+  "phase": 1,
+  "method": "LDPC_PROCESS",
+  "eps": 0.5,
+  "batch_size": 100,
+  "n_bits": 100,
+  "n_runs": 10,
+  "n_blocks_per_run": 2000,
+  "n_calls_per_run": 20,
+  "necst_warmup_calls": 100,
+  "ldpc_warmup_blocks": 1000,
+  "bp_iterations": 50,
+  "weights": "trained_ex003",
+  "runs": [
+    {
+      "total_ns": 199090634,
+      "note": "decode プロセスの起動，ファイル入出力，-t の表を含む",
+      "run": 1
+    },
+    {
+      "total_ns": 200270508,
+      "note": "decode プロセスの起動，ファイル入出力，-t の表を含む",
+      "run": 2
+    },
+    {
+      "total_ns": 201747128,
+      "note": "decode プロセスの起動，ファイル入出力，-t の表を含む",
+      "run": 3
+    },
+    {
+      "total_ns": 198355529,
+      "note": "decode プロセスの起動，ファイル入出力，-t の表を含む",
+      "run": 4
+    },
+    {
+      "total_ns": 202558923,
+      "note": "decode プロセスの起動，ファイル入出力，-t の表を含む",
+      "run": 5
+    },
+    {
+      "total_ns": 202316130,
+      "note": "decode プロセスの起動，ファイル入出力，-t の表を含む",
+      "run": 6
+    },
+    {
+      "total_ns": 199340420,
+      "note": "decode プロセスの起動，ファイル入出力，-t の表を含む",
+      "run": 7
+    },
+    {
+      "total_ns": 203535041,
+      "note": "decode プロセスの起動，ファイル入出力，-t の表を含む",
+      "run": 8
+    },
+    {
+      "total_ns": 201112227,
+      "note": "decode プロセスの起動，ファイル入出力，-t の表を含む",
+      "run": 9
+    },
+    {
+      "total_ns": 199406119,
+      "note": "decode プロセスの起動，ファイル入出力，-t の表を含む",
+      "run": 10
+    }
+  ],
+  "total_mean_s": 0.20077326590000003,
+  "total_std_s": 0.0017356174048388788,
+  "per_block_mean_s": 0.00010038663295000001,
+  "per_block_std_s": 8.678087024194394e-07,
+  "per_call_mean_s": 0.010038663295000002,
+  "per_call_std_s": 8.678087024194394e-05,
+  "cv": 0.00864466390512044
+}
